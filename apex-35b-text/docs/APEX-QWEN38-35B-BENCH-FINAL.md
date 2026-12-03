@@ -1,6 +1,6 @@
 # APEX Qwen3.8-35B Abliterated — Thor 主机部署与测速定稿
 
-定稿日期：2026-12-03（以 CUDA 12.8 栈 v2 数据为测速结果，cu13 栈被 TRT bug 阻塞）
+定稿日期：2026-12-03（cu13 栈已解锁：TRT 11.4.1 跑通，TRT 11.5.0 为当前纪录 95.0 t/s）
 
 ## 〇、TRT 11.4.1 更新（2026-12-03 追加，cu13 栈解锁）
 
@@ -18,6 +18,26 @@
 - llm_bench 与 APEX 引擎 tensor 名不匹配（GDN 中间态），测速用 llm_inference 时间戳法
 - 构建注意：llm_build 后台重定向到文件会静默失败，须前台 ssh 跑；磁盘满会截断 external 权重拷贝（需重传）
 
+## 〇-bis、TRT 11.5.0 更新（2026-12-03 追加，cu13 栈当前纪录）
+
+**TRT 11.5.0.63（SBSA，CUDA 13.5）在 cu13 栈跑通 APEX 35B，decode 95.0 t/s（bs2 + MTP step=1，5 批均值）**：
+
+| 口径 | decode 吞吐 |
+|------|------------|
+| bs2 + MTP step=1（5 批：95.4/94.6/96.0/95.1/94.2） | **95.0 t/s** |
+| PDL=0 对照（5 批：94.0/93.3/92.9/93.7/92.2） | 93.2 t/s |
+| 对照：TRT 11.4.1（cu13.2） | 87.7 t/s |
+| 对照：CUDA 12.8 栈 v2（TRT 10.16） | 68.0 t/s |
+
+- spec_acceptance 1.305（11.4.1 约 1.29）
+- 引擎参数与 11.4.1 完全一致：bs2 / maxInputLen=8192 / maxKVCacheCapacity=262144 / maxVerifyTreeSize=4
+- **PDL 保持默认开启**：A/B 验证贡献 +1.9%（95.0 vs 93.2），零重编成本
+- **MTP step=1 是最优**：step=3 只有 42.9/61.7 t/s（bs1/bs2），多步接受率衰减快
+- CUDA 13.5 库栈：compat_orin + libcudart 13.5.37 + libcublas 13.10.0.20（SBSA deb，LD_PRELOAD 三库）
+- 板上资产：`<board>/deploy/cu13/engines_trt1150/`（base 1.7G + draft 289M + external 17G）+ `trt1150bin/`（llm_build/llm_bench/llm_inference + v7 插件，TRT 11.5.0 编译）+ `trt1150lib/`（TRT 11.5.0.63 六库 + sm110 builder resource）+ `compat135/` + `cu135lib/`
+- 距 100 t/s 目标差 5%；剩余选项（bs4 需重建引擎、topK>1 DDTree 需 ONNX 重导出 39G）成本高收益不确定
+- n256 kernel / m_tile 256 排除：源码侧 bug（selectMmaTilerN() 恒返回 128）/ AOT 包未发布
+
 ## 一、测速结果（CUDA 12.8 栈，v2 引擎）
 
 | 场景 | prefill (t/s) | decode (t/s) |
@@ -29,15 +49,15 @@
 | 128K 上下文 | 3132 | 29.9 |
 
 对照：v1=59.3 t/s；官方 Qwen3.8-27B=152 t/s。
-**35B 目标=100 t/s**（35 t/s 是 27B 目标，35B 目标是 100 t/s）。当前 68 t/s 未达标，缺口 32%。
+**35B 目标=100 t/s**（35 t/s 是 27B 目标，35B 目标是 100 t/s）。cu13 栈当前 95.0 t/s 未达标，缺口 5%。
 （数据源：实测会话记录）
 
 **配置口径（必须随数据引用）**：
 - 模型：APEX Qwen3.8-35B Abliterated（GDN linear attention 混合 + 128 experts MoE）
 - 量化：NVFP4（MoE + lm_head）+ FP8 attention
-- MTP 投机解码：specDraftTopK 1 / specDraftStep 3 / specVerifySize 4
+- MTP 投机解码：specDraftTopK 1 / specDraftStep 1（11.5.0 最优）/ specVerifySize 4
 - 引擎参数：bs=2 / maxInputLen=8192 / maxKVCacheCapacity=262144 / maxVerifyTreeSize=4
-- 栈：CUDA 12.8（DriveOS 原生）+ Edge-LLM 0.10.1（llm_build + llm_server）
+- 栈：CUDA 13.5（compat_orin）+ Edge-LLM 0.11（llm_build + llm_inference）
 - 硬件：Thor 主机，sm110
 - 引擎名：`apex35b-v2-fp8attn-mtp-in8k-kv256k-bs2`
 
@@ -70,10 +90,10 @@
 ## 四、v2 引擎重建路径（板上引擎已删）
 
 - 板上脚本：`<board>/apex35b-edgellm-20261201/scripts/build_apex_v2.sh`（0.10.1 llm_build，CUDA 12.8 栈）
-- 构建机 产物：`<build-machine>/works/apex-onnx-v0101-v2/`（v2 ONNX）+ `<build-machine>/works/apex-hf-nvfp4-v2/`（HF 量化权重）
+- 构建机产物：`<build-machine>/works/apex-onnx-v0101-v2/`（v2 ONNX）+ `<build-machine>/works/apex-hf-nvfp4-v2/`（HF 量化权重）
 - 重建约 30–60 分钟（build + 传输）
 
-## 五、构建机 侧资产
+## 五、构建机侧资产
 
 | 路径 | 说明 |
 |------|------|

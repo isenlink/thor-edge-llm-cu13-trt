@@ -1,0 +1,114 @@
+{
+  "requests": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed story about a journey through the mountains. Make it as long as possible."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_k": 1
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed story about a journey through the ocean. Make it as long as possible."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_k": 1
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed story about a journey through the desert. Make it as long as possible."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_k": 1
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed story about a journey through the arctic. Make it as long as possible."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_k": 1
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed story about a journey through the rainforest. Make it as long as possible."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_k": 1
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed story about a journey through the volcano. Make it as long as possible."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_k": 1
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed story about a journey through the canyon. Make it as long as possible."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_k": 1
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed story about a journey through the island. Make it as long as possible."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_k": 1
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed story about a journey through the glacier. Make it as long as possible."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_k": 1
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a detailed story about a journey through the savanna. Make it as long as possible."
+        }
+      ],
+      "max_tokens": 256,
+      "temperature": 0,
+      "top_k": 1
+    }
+  ]
+}
