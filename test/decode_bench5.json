@@ -1,0 +1,9 @@
+{
+  "requests": [
+    {"messages": [{"role": "user", "content": "Write a detailed story about a journey through the mountains. Make it as long as possible."}], "max_tokens": 256},
+    {"messages": [{"role": "user", "content": "Write a detailed story about a voyage across the ocean. Make it as long as possible."}], "max_tokens": 256},
+    {"messages": [{"role": "user", "content": "Write a detailed story about an expedition in the desert. Make it as long as possible."}], "max_tokens": 256},
+    {"messages": [{"role": "user", "content": "Write a detailed story about a trek through the arctic. Make it as long as possible."}], "max_tokens": 256},
+    {"messages": [{"role": "user", "content": "Write a detailed story about a journey through the rainforest. Make it as long as possible."}], "max_tokens": 256}
+  ]
+}

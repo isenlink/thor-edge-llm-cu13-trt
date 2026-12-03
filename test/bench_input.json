@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "messages": [
+        {"role": "user", "content": "Write a short poem about the sea."}
+      ],
+      "max_tokens": 128
+    },
+    {
+      "messages": [
+        {"role": "user", "content": "Explain quantum computing in simple terms."}
+      ],
+      "max_tokens": 128
+    },
+    {
+      "messages": [
+        {"role": "user", "content": "What is the capital of France?"}
+      ],
+      "max_tokens": 32
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "requests": [
+    {
+      "messages": [
+        {"role": "user", "content": "Hello, how are you?"}
+      ],
+      "max_tokens": 32
+    }
+  ]
+}
