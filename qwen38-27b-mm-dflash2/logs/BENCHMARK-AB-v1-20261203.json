@@ -1,0 +1,107 @@
+{
+  "input": {
+    "path": "logs-v7/candidate-bench-v1.json",
+    "sha256": "d7b763f2c5493ce49a18d18d9f7a6c14df6a9a5484b170e3170d2d4f35c3474f",
+    "requests": 8,
+    "max_generate_length": 256
+  },
+  "spec_on": {
+    "trial": "candidate-bench-v1-spec-on-r1",
+    "responses": 8,
+    "finish_reasons": [
+      "max-length",
+      "max-length",
+      "max-length",
+      "max-length",
+      "max-length",
+      "max-length",
+      "max-length",
+      "max-length"
+    ],
+    "tokens": 2048,
+    "generation_interval_s": 64.591,
+    "tokens_per_s": 31.707204,
+    "outputs": [
+      "# Technical Deployment Plan: Safety-Critical Inference Service (SCIS)\n\n## 1. Executive Summary & Architecture Overview\n\nThis document outlines the deployment strategy for a safety-critical inference service (e.g., autonomous vehicle perception, medical diagnostic AI, or industrial control systems). The primary objective is to guarantee **deterministic latency**, **zero-downtime availability**, and **fail-safe behavior** under all operational conditions.\n\nThe architecture follows a **Dual-Redundant, Active-Active** topology with strict isolation between the inference engine and the application layer.\n\n### Core Components\n1.  **Inference Engine**: Optimized model runtime (e.g., TensorRT, ONNX Runtime, or custom CUDA kernels).\n2.  **Safety Monitor**: Independent hardware/software watchdog that validates output plausibility and latency.\n3.  **Orchestrator**: Kubernetes-based controller managing lifecycle, scaling, and routing.\n4.  **State Store**: Low-latency, strongly consistent store for model versioning and feature flags.\n\n---\n\n## 2. Pre-Deployment Validation Gates\n\nBefore any artifact is promoted to the production cluster, it must pass the following **Memory Gates** and **Validation Criteria**. These are automated checks in the",
+      "针对车载推理平台（In-Vehicle Inference Platform）的灰度发布方案，必须充分考虑车端环境的特殊性：**资源受限（CPU/GPU/NPU算力有限）、网络不稳定（蜂窝网络波动）、安全性要求极高（功能安全ISO 26262）以及实时性要求（毫秒级延迟）**。\n\n以下是一套详细、可落地的灰度发布方案，涵盖你要求的五个核心维度。\n\n---\n\n### 一、 总体架构与发布策略\n\n**核心原则**：\n1.  **双活/热备机制**：车端通常保留旧版本模型/服务在内存或快速加载区，新版本在后台加载验证。\n2.  **云端协同**：云端负责下发模型、配置和监控指令；车端负责执行、上报和局部决策。\n3.  **渐进式流量切换**：从“影子模式（Shadow Mode）”到“小流量灰度”，再到“全量发布”。\n\n**发布阶段定义**：\n*   **Phase 0: 影子模式（Shadow）**：新版本模型运行但不输出控制指令，仅记录结果并与旧版本对比。\n*   **Phase 1: 内部测试车队（Canary",
+      "# Deterministic Benchmark Protocol: Speculative Decoding vs. Vanilla Decoder\n\n## 1. Objective\n\nTo rigorously and reproducibly compare the **throughput**, **latency**, and **output fidelity** of a speculative decoding system (with a draft model) against a vanilla autoregressive decoder, under controlled, deterministic conditions.\n\n---\n\n## 2. Paired Inputs\n\n### 2.1 Input Corpus\n- **Source**: A fixed, publicly available dataset (e.g., `ShareGPT`, `Alpaca`, or `HellaSwag` validation split).\n- **Selection**: Exactly **N = 1,000** prompts, sampled deterministically using a fixed random seed (see §3).\n- **Prompt Format**: Each prompt is a raw string. No preprocessing beyond UTF-8 normalization.\n- **Length Distribution**: Prompts range from 10 to 512 tokens (as measured by the target model’s tokenizer). Record token counts for all prompts.\n\n### 2.2 Paired Execution\nFor each prompt \\( p_i \\) in the corpus:\n1. **Vanilla Run**: Execute the target model \\( M_T \\) with standard autoregressive decoding.\n2. **",
+      "```python\n\"\"\"\nService-state JSON validator for A/B trial pre-checks.\n\nThis module provides a robust validation function that inspects a service-state\nJSON file before an A/B trial begins. It checks:\n\n1. Huge-page counters: Ensures that huge-page allocation counters are present,\n   non-negative integers, and within expected bounds.\n2. Inactive services: Identifies services marked as inactive and ensures they\n   are properly accounted for (e.g., not expected to be active in the trial).\n3. Unique artifact paths: Verifies that all artifact paths referenced in the\n   state are unique (no duplicates) to prevent conflicts.\n4. Disk headroom: Validates that sufficient disk space is available for the\n   trial, based on a minimum threshold and the sum of expected artifact sizes.\n\nEdge cases handled:\n- Missing top-level keys\n- Non-dict or non-list values where expected\n- Negative or non-integer huge-page counters\n- Duplicate artifact paths (case-sensitive and case-insensitive variants)\n- Missing or invalid disk headroom fields\n- Services with missing or malformed status fields\n- Empty or null lists where items are expected\n- JSON parsing errors\n- File not found or permission errors",
+      "Analyzing a global out-of-memory (OOM) event during a large engine build is a complex task because it involves the interplay between user-space application behavior, kernel memory management, and hardware constraints. A \"global\" OOM implies that the system ran out of physical RAM and swap, triggering the kernel’s Out-Of-Memory Killer (OOMK) or causing severe thrashing that halted the build.\n\nHere is a structured approach to analyzing such an event, covering the specific areas you requested.\n\n### 1. Understanding the Memory Landscape\n\nBefore diving into logs, understand the three main memory consumers in a large build:\n1.  **Application Heap/RSS:** Memory allocated by the compiler/linker processes.\n2.  **Page Cache:** Kernel-cached file data (source files, object files, libraries).\n3.  **Huge Pages:** Pre-allocated large memory blocks (2MB or 1GB) used to reduce TLB misses.\n\n### 2. Reserved Huge Pages\n\n**Role in Builds:**\nLarge engines often use linkers or compilers that benefit from huge pages to reduce TLB (Translation Lookaside Buffer) misses, especially when processing massive symbol tables or linking large binaries.\n\n**Analysis Points:**\n-",
+      "以下是一个针对推理结果（Inference Output）的**严格质量验收流程（QA Protocol）**。该流程旨在通过自动化脚本与人工抽检相结合的方式，确保大语言模型（LLM）或推理引擎输出的高可靠性。\n\n---\n\n### **推理结果质量验收流程 (v1.0)**\n\n#### **核心原则**\n1. **零容忍幻觉**：事实性错误直接判定为失败。\n2. **确定性优先**：相同输入必须产生逻辑一致的结果（在允许随机性范围内）。\n3. **结构化验证**：格式错误视为严重缺陷，即使内容正确。\n\n---\n\n### **阶段一：预处理与输入校验 (Pre-Check)**\n*目标：确保测试用例本身有效，排除因输入问题导致的误判。*\n\n| 步骤 | 操作 | 判据 (Pass Criteria) |\n|------|------|---------------------|\n| 1.1 | **输入完整性检查** | 输入 Prompt 非空，无截断，编码正确（UTF-8）。 |\n| 1.2 | **基准答案存在性** | 若为有监督评估，必须存在 Ground Truth 或参考标准。 |\n| 1.3",
+      "# Incident Review: CUDA Service Failure Due to System OOM Killer\n\n**Incident ID:** INC-2023-10-042  \n**Date:** October 4, 2023  \n**Severity:** SEV-2 (Service Degradation/Outage)  \n**Service Affected:** `cuda-inference-service`  \n**Duration:** 14 minutes (from first error to full recovery)  \n**Impact:** 100% of inference requests failed for 12 minutes; partial degradation for 2 minutes.\n\n---\n\n## 1. Executive Summary\n\nOn October 4, 2023, at 14:32 UTC, the `cuda-inference-service` experienced a complete outage. The root cause was identified as the Linux Out-Of-Memory (OOM) killer terminating the primary CUDA worker process due to excessive memory consumption by a concurrent batch-processing job (`data-prep-batch`). The CUDA service lacked proper memory isolation and resource limits, allowing the batch job to exhaust system RAM, which in turn caused the CUDA driver to fail to allocate pinned memory, leading to process termination.\n\n---\n\n## 2. Immediate Cause\n\nThe **immediate cause** of the",
+      "```json\n{\n  \"trial_id\": \"bench-20231027-001\",\n  \"engine\": \"llama-3-70b-instruct\",\n  \"input_sha256\": \"a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2\",\n  \"hugepage_gate\": true,\n  \"timeout\": 300,\n  \"generated_tokens\": 128,\n  \"generation_interval_s\": 2.4,\n  \"tokens_per_s\": 53.33,\n  \"outputs_identical\": false,\n  \"abort_reason\": null\n}\n```\n\n### Field Explanations\n\n- **trial_id**: A unique identifier for this specific benchmark run, often including a timestamp or sequence number for traceability.\n- **engine**: The name or version of the inference engine or model used to generate the output (e.g., \"llama-3-"
+    ],
+    "acceptance_lengths": [
+      3.047619104385376,
+      2.4854369163513184,
+      3.3246753215789795,
+      3.160493850708008,
+      2.7826087474823,
+      2.7234041690826416,
+      2.909090995788574,
+      5.224489688873291
+    ],
+    "mean_acceptance": 3.207227,
+    "verify_counts": [
+      84,
+      103,
+      77,
+      81,
+      92,
+      94,
+      88,
+      49
+    ]
+  },
+  "vanilla_off": {
+    "trial": "candidate-bench-v1-vanilla-r1",
+    "responses": 8,
+    "finish_reasons": [
+      "max-length",
+      "max-length",
+      "max-length",
+      "max-length",
+      "max-length",
+      "max-length",
+      "max-length",
+      "max-length"
+    ],
+    "tokens": 2048,
+    "generation_interval_s": 145.727,
+    "tokens_per_s": 14.053676,
+    "outputs": [
+      "# Technical Deployment Plan: Safety-Critical Inference Service (SCIS)\n\n## 1. Executive Summary & Scope\nThis document outlines the deployment architecture, operational controls, and failure handling protocols for a safety-critical inference service. The system is designed to operate under strict latency constraints (<50ms p99) and zero-tolerance for data corruption or undefined behavior. The deployment strategy prioritizes **determinism**, **observability**, and **atomic rollback capabilities**.\n\n**Key Constraints:**\n*   **Latency Budget:** 50ms end-to-end (p99).\n*   **Availability:** 99.999% (Five Nines).\n*   **Data Integrity:** Zero tolerance for silent data corruption.\n*   **Compliance:** ISO 26262 (Automotive) / IEC 61508 (Industrial) Level 3.\n\n## 2. Architecture Overview\n\n### 2.1 High-Level Topology\nThe system follows a **Blue-Green Deployment** model with **Canary Analysis** gates. Traffic is routed via a Global Load Balancer (GLB) to regional edge nodes, which forward to inference clusters.\n\n*   **Inference Engine",
+      "针对车载推理平台（In-Vehicle Inference Platform）的灰度发布方案，必须充分考虑车端环境的特殊性：**资源受限（CPU/GPU/NPU算力、内存、存储）、网络不稳定（4G/5G/Wi-Fi）、安全性要求极高（ISO 26262/ISO 21434）以及实时性要求（毫秒级响应）**。\n\n以下是一套详细的、工程可落地的灰度发布方案，涵盖你要求的五个核心维度。\n\n---\n\n### 一、 总体架构与发布策略\n\n车载推理平台通常采用 **“云端下发 + 车端验证 + 本地持久化”** 的混合架构。灰度发布不是简单的全量推送，而是基于**车辆属性、地域、车型、软件版本**的多维筛选。\n\n**发布流程概览：**\n1.  **云端准备**：模型/算法包打包、签名、元数据生成。\n2.  **灰度圈选**：根据策略筛选目标车辆（如：1% 内部测试车 -> 5% 特定城市车辆 -> 20% 特定车型 -> 100%）。\n3.  **车端下载与预校验**：车辆",
+      "# Deterministic Benchmark Protocol: Speculative Decoding vs. Vanilla Decoding\n\n## 1. Objective\n\nTo rigorously and reproducibly compare the **throughput**, **latency**, and **output fidelity** of a speculative decoding system (e.g., using a draft model + target model) against a vanilla autoregressive decoder, under controlled, deterministic conditions.\n\n---\n\n## 2. Core Principles\n\n| Principle | Description |\n|---|---|\n| **Determinism** | All stochastic elements (sampling, dropout, parallelism non-determinism) are eliminated or controlled via fixed seeds. |\n| **Paired Inputs** | Every input is processed by both systems under identical conditions. |\n| **Isolation** | Each run is isolated in memory and time to avoid cross-contamination. |\n| **Reproducibility** | Given the same environment, seeds, and inputs, results must be bit-identical. |\n\n---\n\n## 3. Paired Inputs\n\n### 3.1 Input Corpus\n- **Source**: A fixed, versioned dataset (e.g., `benchmark_v1.0.jsonl`) containing **N** prompts.\n- **Composition**:\n  - **N = 10",
+      "```python\n\"\"\"\nService-State JSON Validator for A/B Trials.\n\nThis module provides a robust validation function that checks a service-state\nJSON file before an A/B trial begins. It validates:\n1. Huge-page counters (must be non-negative integers, within expected ranges)\n2. Inactive services (must be properly flagged and have valid metadata)\n3. Unique artifact paths (no duplicate paths across services)\n4. Disk headroom (free space must exceed minimum threshold)\n\nThe function returns a detailed report of all validation results, including\npass/fail status for each check and specific error messages for failures.\n\"\"\"\n\nimport json\nimport os\nimport re\nfrom typing import Any, Dict, List, Optional, Tuple\n\n\n# Minimum disk headroom required in bytes (e.g., 10 GB)\nMIN_DISK_HEADROOM_BYTES = 10 * 1024 * 1024 * 1024\n\n# Maximum allowed huge-page counter value (to catch unreasonable values)\nMAX_HUGE_PAGE_COUNTER = 1_000_000\n\n# Regex for valid artifact paths: must be absolute, no null bytes, no trailing slashes\nARTIFACT_PATH_PATTERN = re",
+      "Analyzing a global Out-of-Memory (OOM) event during a large engine build is a complex forensic task because the failure is rarely caused by a single leak. Instead, it is usually the result of **compounding pressure** from the kernel’s memory management subsystems interacting with the build system’s parallelism.\n\nHere is a step-by-step guide to analyzing the event, covering the specific technical areas you requested.\n\n### 1. Understanding the Memory Landscape\n\nBefore diving into logs, understand the three main memory consumers in a large build:\n1.  **Process RSS (Resident Set Size):** The actual physical memory used by the compiler/linker processes.\n2.  **Page Cache:** The kernel’s cache of file data (source files, object files, libraries). This is **reclaimable** but can cause pressure if not managed.\n3.  **Huge Pages:** Pre-allocated large memory blocks (2MB or 1GB) used to reduce TLB misses. These are **non-reclaimable** and reserved at boot or runtime.\n\n---\n\n### 2. Step-by-Step Analysis\n\n#### A. Reserved Huge Pages\nHuge pages are a common culprit in high-performance builds because they are not part of",
+      "以下是一个针对推理结果（Inference Output）的**严格质量验收流程（QA Protocol）**。该流程适用于大语言模型（LLM）或复杂推理系统的输出评估，旨在确保结果在语义、格式、真实性、稳定性及异常处理方面达到生产级标准。\n\n---\n\n### **推理结果质量验收流程（v1.0）**\n\n#### **核心原则**\n1. **零容忍幻觉**：任何无依据的事实性错误直接判定为失败。\n2. **确定性优先**：相同输入在相同配置下必须产生一致结果（或符合预期的随机分布）。\n3. **结构化验证**：格式错误视为严重缺陷，即使语义正确。\n4. **可追溯性**：所有判定必须附带证据链。\n\n---\n\n### **阶段一：前置检查（Pre-Check）**\n> **目标**：确保输入合法、环境稳定，避免非模型因素导致的失败。\n\n| 步骤 | 操作 | 判据（Pass/Fail） |\n|------|------|------------------|\n| 1.1 | **输入完整性校验** | 输入非空、无截断、编码正确（UTF-8）、无非法字符。 |\n|",
+      "# Incident Review: CUDA Service Failure Due to System OOM Killer\n\n**Incident ID:** INC-2023-1042\n**Date:** October 24, 2023\n**Severity:** High (Service Downtime)\n**Status:** Resolved\n\n## 1. Executive Summary\nOn October 24, 2023, at 14:32 UTC, the primary CUDA inference service (`cuda-inference-v2`) experienced a critical failure, resulting in a 45-minute downtime. The service process was terminated by the Linux Out-of-Memory (OOM) killer. Post-mortem analysis revealed that the termination was not caused by the CUDA service’s own memory leak, but rather by a concurrent batch processing job (`data-processor-batch`) that exhausted system RAM, triggering the OOM killer to select the CUDA service as the victim due to its high memory footprint and low `oom_score_adj` value.\n\n## 2. Immediate Cause\nThe immediate cause of the service failure was the **Linux OOM Killer terminating the `cuda-inference-v2` process** due to system-wide memory exhaustion.\n\n- **Trigger:** System RAM usage reached 100% for",
+      "```json\n{\n  \"trial_id\": \"bench-20231027-0042\",\n  \"engine\": \"llama-3-70b-instruct\",\n  \"input_sha256\": \"a1b2c3d4e5f67890abcdef1234567890abcdef1234567890abcdef1234567890\",\n  \"hugepage_gate\": true,\n  \"timeout\": 300,\n  \"generated_tokens\": 1024,\n  \"generation_interval_s\": 12.5,\n  \"tokens_per_s\": 81.92,\n  \"outputs_identical\": false,\n  \"abort_reason\": null\n}\n```\n\n### Field Explanations\n\n- **trial_id**: A unique identifier for this specific benchmark run, often including a timestamp and sequence number for traceability.\n- **engine**: The name or version of the inference engine or model used to generate the output (e.g., \"llama-3-70b-instruct\").\n- **input_sha2"
+    ],
+    "acceptance_lengths": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_acceptance": 0.0,
+    "verify_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "outputs_identical": false,
+  "speedup_tokens_per_s": 2.25615,
+  "scope": "8-request deterministic 256-token benchmark; not yet a production acceptance campaign"
+}

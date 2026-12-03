@@ -1,0 +1,19 @@
+{
+  "batch_size": 1,
+  "temperature": 0,
+  "top_p": 1,
+  "top_k": 1,
+  "max_generate_length": 256,
+  "sampling_seed": 4321,
+  "spec_proposal_sampling": "greedy",
+  "requests": [
+    {"messages":[{"role":"user","content":[{"type":"image","image":"<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/smoke-test-portrait.jpg"},{"type":"text","text":"Describe this image in Chinese in a detailed technical benchmark report style. Include composition, lighting, subject, background, colors, texture, and possible use cases. Continue until the output limit."}]}]},
+    {"messages":[{"role":"user","content":[{"type":"image","image":"<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/smoke-test-portrait.jpg"},{"type":"text","text":"用中文以视觉验收清单的形式详细描述这张图片，覆盖人物、服装、姿态、光线、色彩、背景、构图、分辨率感受和潜在用途。请持续写满输出限额。"}]}]},
+    {"messages":[{"role":"user","content":[{"type":"image","image":"<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/smoke-test-portrait.jpg"},{"type":"text","text":"Write a detailed English captioning template based on this image, with sections for subject, clothing, pose, expression, background, lighting, color palette, camera framing, and quality risks. Continue until the output limit."}]}]},
+    {"messages":[{"role":"user","content":[{"type":"image","image":"<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/smoke-test-portrait.jpg"},{"type":"text","text":"请用中文生成一段多模态检索索引描述，逐项说明图像主体、场景、色调、纹理、情绪、可能关键词和检索标签。请详细展开。"}]}]},
+    {"messages":[{"role":"user","content":[{"type":"image","image":"<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/smoke-test-portrait.jpg"},{"type":"text","text":"Analyze this image for multimodal quality control. Describe expected objects, attributes, spatial relations, color consistency, edge artifacts, lighting artifacts, and recommendations in detail."}]}]},
+    {"messages":[{"role":"user","content":[{"type":"image","image":"<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/smoke-test-portrait.jpg"},{"type":"text","text":"用中文编写一段自动驾驶座舱多模态场景说明，描述人物状态、环境氛围、视觉注意力、可能的交互意图和数据记录建议。请详细展开。"}]}]},
+    {"messages":[{"role":"user","content":[{"type":"image","image":"<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/smoke-test-portrait.jpg"},{"type":"text","text":"Write a structured JSON-like report describing this image, including scene_summary, subject_attributes, clothing_details, lighting, background_objects, color_palette, and suggested_alt_text. Then explain each field in detail."}]}]},
+    {"messages":[{"role":"user","content":[{"type":"image","image":"<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/smoke-test-portrait.jpg"},{"type":"text","text":"请用中文写一段图文编辑规范示例，说明这张图片适合的栏目、视觉风格、排版建议、风险标记和替代文本。请持续给出细节。"}]}]}
+  ]
+}

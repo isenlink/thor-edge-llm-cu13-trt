@@ -1,0 +1,22 @@
+{
+  "batch_size": 1,
+  "temperature": 0,
+  "top_p": 1,
+  "top_k": 1,
+  "max_generate_length": 64,
+  "sampling_seed": 4321,
+  "spec_proposal_sampling": "greedy",
+  "requests": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {"type": "image", "image": "<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/smoke-test-portrait.jpg"},
+            {"type": "text", "text": "Briefly describe this image in Chinese."}
+          ]
+        }
+      ]
+    }
+  ]
+}

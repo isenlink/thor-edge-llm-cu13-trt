@@ -1,0 +1,134 @@
+[11:01:58.812] [INFO] [llm_inference.cpp:836:parseLLMInferenceArgs] args.inputFile: <board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/mm-bench-v1.json
+[11:01:58.813] [INFO] [llm_inference.cpp:842:parseLLMInferenceArgs] args.engineDir: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base
+[11:01:58.813] [INFO] [llm_inference.cpp:850:parseLLMInferenceArgs] args.multimodalEngineDir: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7-multimodal
+[11:01:58.813] [INFO] [llm_inference.cpp:858:parseLLMInferenceArgs] args.outputFile: <board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/mm-bench-spec-on-r1-output.json
+[11:01:58.813] [INFO] [llm_inference.cpp:877:parseLLMInferenceArgs] Warmup runs: 1
+[11:01:58.813] [INFO] [llm_inference.cpp:885:parseLLMInferenceArgs] Speculative decoding enabled
+[11:01:58.813] [INFO] [llm_inference.cpp:886:parseLLMInferenceArgs] DSpark scheduler mode: 0
+[11:01:58.813] [INFO] [llm_inference.cpp:887:parseLLMInferenceArgs] DSpark confidence threshold: 0.0000
+[11:01:58.813] [INFO] [llm_inference.cpp:888:parseLLMInferenceArgs] DSpark proposal length range: [1, 0]
+[11:01:58.813] [INFO] [llmEngineConfig.cpp:789:parseEngineConfig] reading <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/config.json
+[11:01:58.813] [INFO] [llmRuntimeUtils.cpp:636:collectRopeConfig] Collected rope config: RopeConfig:  type: MRope  rotaryScale: 1  rotaryTheta: 1e+07  partialRotaryFactor: 1  maxPositionEmbeddings: 262144
+[11:01:58.813] [INFO] [llmEngineConfig.cpp:1015:parseEngineConfig] LLMEngineConfig{ hiddenSize=5120 vocabSize=248320 outputVocabSize=248320 numDecoderLayers=64 numAttentionLayers=16 numKVHeads=4 headDim=256 rotaryDim=64 maxBatch=1 maxInputLen=8448 maxKVCapacity=205824 kvPoolPages=1608 numSwaPages=0 swaKVCacheMode=full pleEnabled=false numPleInputs=0 pleHiddenSize=0 isSpecDecodeBase=true specDecodeType=3 loraRank=0 numLinearAttnLayers=48 recurrentStateDtype=0 convStateDtype=1 maxVerifyTreeSize=16 specDraftBlockSize=8 specDraftMaskTokenId=248070 specTargetLayerIds=5 eosTokenIds=[248046,248044] }
+[11:01:58.813] [INFO] [llmEngineConfig.cpp:1021:parseDraftEngineConfig] reading <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/draft_config.json
+[11:01:58.813] [INFO] [llmRuntimeUtils.cpp:636:collectRopeConfig] Collected rope config: RopeConfig:  type: Default  rotaryScale: 1  rotaryTheta: 1e+07  partialRotaryFactor: 1  maxPositionEmbeddings: 262144
+[11:01:58.813] [INFO] [llmEngineConfig.cpp:1117:parseDraftEngineConfig] parseDraftEngineConfig: hiddenSize=5120 vocabSize=248320 layers=5 kvHeads=8 headDim=128 maxBatch=1 maxInputLen=8448 maxKVCap=205824 maxDraftTreeSize=16 baseModelHiddenSize=25600
+[11:01:58.813] [INFO] [llm_inference.cpp:326:applyEngineSpecDecodeDefaults] Spec decode engine mode: dflash
+[11:01:58.813] [INFO] [llm_inference.cpp:327:applyEngineSpecDecodeDefaults] Resolved spec draft topK: 1
+[11:01:58.813] [INFO] [llm_inference.cpp:328:applyEngineSpecDecodeDefaults] Resolved spec draft step: 1
+[11:01:58.813] [INFO] [llm_inference.cpp:329:applyEngineSpecDecodeDefaults] Resolved spec verify size: 8
+[11:01:58.813] [INFO] [llm_inference.cpp:332:applyEngineSpecDecodeDefaults] Resolved DFlash/JetSpec block size: 8
+[11:01:58.813] [INFO] [trtUtils.h:71:loadEdgellmPluginLib] EDGELLM_PLUGIN_PATH: <board>/trt1141-eval/trt1141-cu134-eval-20261202/edgellm-patch-v7/libNvInfer_edgellm_plugin.so.1.0
+[11:01:58.945] [INFO] [llm_inference.cpp:1519:main] Successfully parsed 0 LoRA weights from input file.
+[11:01:58.945] [INFO] [llm_inference.cpp:1520:main] Successfully parsed 8 batches of requests from input file.
+[11:01:59.570] [INFO] [llmRuntimeUtils.cpp:936:loadEmbeddingTable] Loaded FP16 embedding: [248320, 5120]
+[11:01:59.570] [INFO] [llmEngineConfig.cpp:789:parseEngineConfig] reading <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/base_config.json
+[11:01:59.570] [INFO] [llmRuntimeUtils.cpp:636:collectRopeConfig] Collected rope config: RopeConfig:  type: MRope  rotaryScale: 1  rotaryTheta: 1e+07  partialRotaryFactor: 1  maxPositionEmbeddings: 262144
+[11:01:59.570] [INFO] [llmEngineConfig.cpp:1015:parseEngineConfig] LLMEngineConfig{ hiddenSize=5120 vocabSize=248320 outputVocabSize=248320 numDecoderLayers=64 numAttentionLayers=16 numKVHeads=4 headDim=256 rotaryDim=64 maxBatch=1 maxInputLen=8448 maxKVCapacity=205824 kvPoolPages=1608 numSwaPages=0 swaKVCacheMode=full pleEnabled=false numPleInputs=0 pleHiddenSize=0 isSpecDecodeBase=true specDecodeType=3 loraRank=0 numLinearAttnLayers=48 recurrentStateDtype=0 convStateDtype=1 maxVerifyTreeSize=16 specDraftBlockSize=8 specDraftMaskTokenId=248070 specTargetLayerIds=5 eosTokenIds=[248046,248044] }
+[11:01:59.570] [INFO] [llmEngineConfig.cpp:1021:parseDraftEngineConfig] reading <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/draft_config.json
+[11:01:59.570] [INFO] [llmRuntimeUtils.cpp:636:collectRopeConfig] Collected rope config: RopeConfig:  type: Default  rotaryScale: 1  rotaryTheta: 1e+07  partialRotaryFactor: 1  maxPositionEmbeddings: 262144
+[11:01:59.570] [INFO] [llmEngineConfig.cpp:1117:parseDraftEngineConfig] parseDraftEngineConfig: hiddenSize=5120 vocabSize=248320 layers=5 kvHeads=8 headDim=128 maxBatch=1 maxInputLen=8448 maxKVCap=205824 maxDraftTreeSize=16 baseModelHiddenSize=25600
+[11:01:59.570] [INFO] [engineExecutor.cpp:156:TrtEngineExecutor] loading engine file: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/spec_base.engine
+[11:02:11.669] [INFO] [TensorRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +0, now: CPU 0, GPU 16792 (MiB)
+[11:02:11.669] [INFO] [engineExecutor.cpp:193:TrtEngineExecutor] engine loaded successfully (339 I/O tensors)
+[11:02:11.669] [INFO] [modelArtifacts.cpp:241:loadFromEngineDir] Base EngineExecutor successfully loaded from <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/spec_base.engine.
+[11:02:11.669] [INFO] [engineExecutor.cpp:156:TrtEngineExecutor] loading engine file: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/spec_draft.engine
+[11:02:14.475] [INFO] [TensorRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +0, now: CPU 0, GPU 21152 (MiB)
+[11:02:14.475] [INFO] [engineExecutor.cpp:193:TrtEngineExecutor] engine loaded successfully (30 I/O tensors)
+[11:02:14.475] [INFO] [decoderUtils.cpp:173:loadDraftEngine] Draft EngineExecutor successfully loaded from <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/spec_draft.engine.
+[11:02:14.475] [INFO] [llmEngineConfig.cpp:1584:validateAgainstEngine] DFlash V2 draft engine (draft): validating cached-path bindings.
+[11:02:14.476] [INFO] [modelArtifacts.cpp:141:loadTokenizer] Start loading tokenizer from model directory: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base
+[11:02:14.923] [INFO] [tokenizer.cpp:579:loadVocabulary] Loaded 248044 vocabulary tokens
+[11:02:15.044] [INFO] [tokenizer.cpp:115:loadFromHF] Loaded 33 special tokens
+[11:02:15.123] [INFO] [tokenizer.cpp:143:loadFromHF] Successfully loaded tokenizer from <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base (vocab_size=248077)
+[11:02:15.157] [INFO] [modelArtifacts.cpp:144:loadTokenizer] Tokenizer successfully loaded from model directory: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base
+[11:02:15.157] [INFO] [modelArtifacts.cpp:151:loadTokenizer] Loaded 2 EOS token IDs from config
+[11:02:15.158] [INFO] [runtimeCoordinator.cpp:72:RuntimeCoordinator] RuntimeCoordinator running single-device inline (no worker thread).
+[11:02:15.161] [INFO] [chatTemplate.cpp:627:load] Loaded provider Jinja chat template through Pantor Inja from <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/chat_template.jinja
+[11:02:15.161] [INFO] [llmRankRuntime.cpp:369:initializeCommon] Runtime batch size set to: 1 (from engine bundle)
+[11:02:15.708] [INFO] [kvCacheManager.cpp:162:KVCacheManager] KVCacheManager(dtype=kHALF, layers=16, uniform=true) KV cache pool allocation: 13488881664 bytes (12864.00 MiB)
+[11:02:15.789] [INFO] [mambaCacheManager.cpp:193:MambaCacheManager] MambaCacheManager: allocated spec-verify intermediate state buffers (48 layers, maxSeqLen=8)
+[11:02:15.963] [INFO] [kvCacheManager.cpp:162:KVCacheManager] KVCacheManager(dtype=kHALF, layers=5, uniform=true) KV cache pool allocation: 4215275520 bytes (4020.00 MiB)
+[11:02:15.963] [INFO] [ropeCache.cpp:147:getOrCreate] RopeCache: creating new entry (rotaryDim=128, maxSeqLen=205824)
+[11:02:16.107] [INFO] [llmRankRuntime.cpp:561:initializeCommon] Runtime tensors successfully allocated.
+[11:02:16.108] [INFO] [guidedDecoder.cpp:751:initialize] GuidedDecoder initialized: maxBatchSize=1 maxRowsPerSlot=8 outputVocabSize=248320 bitmaskSize=7760 reducedVocab=no bitmaskBuffers=0.47 MB
+[11:02:16.323] [INFO] [dflashV2Stages.cpp:224:initializeDFlash2] DFlashDecoder initialized: user_mode=dflash, proposal_attention=bidirectional, tree_policy=linear, blockSize=8, proposalLen=7, verifySize=8, runtimeDraftTopK=1, selectorTopK=16, maskTokenId=248070, maxBatch=1, draftHiddenSize=5120, baseOutputHiddenDim=25600, draftVocabSize=248320
+[11:02:16.323] [INFO] [decoderRegistry.cpp:103:DecoderRegistry] Selected dflash decoding strategy.
+[11:02:16.543] [INFO] [TensorRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +0, now: CPU 0, GPU 22032 (MiB)
+[11:02:16.554] [INFO] [llmRankRuntime.cpp:606:operator()] Visual runner successfully initialized
+[11:02:16.554] [INFO] [llmRankRuntime.cpp:624:initializeCommon] Attempting to load Action runner from <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7-multimodal/action
+[11:02:16.557] [INFO] [llmRankRuntime.cpp:636:initializeCommon] Failed to load Action runner from <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7-multimodal/action: Failed to open engine file: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7-multimodal/action/action.engine: No such file or directory
+[11:02:16.641] [INFO] [llmRankRuntime.cpp:720:initializeCommon] Setup shared execution context memory: 2102821376 bytes (base requires: 2102821376, strategy requires: 1038090240, vision requires: 301465600, audio requires: 0, action requires: 0)
+[11:02:16.641] [INFO] [llmRankRuntime.cpp:733:initializeCommon] Encoder embedding cache initialized with 256 MiB budget.
+[11:02:16.641] [INFO] [runtimeCoordinator.cpp:314:operator()] [parallel rank 0/1] Runtime initialized.
+[11:02:16.641] [INFO] [decoderRegistry.cpp:130:captureCudaGraphs] Skipping vanilla CUDA graph capture for dflash speculative runtime.
+[11:02:16.643] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:16.779] [INFO] [engineExecutor.cpp:400:captureGraph] captured graph (hash=0x7a29163e0e68f8ad)
+[11:02:16.800] [INFO] [engineExecutor.cpp:400:captureGraph] captured graph (hash=0x36077aa1604ef37f)
+[11:02:16.819] [INFO] [engineExecutor.cpp:400:captureGraph] captured graph (hash=0x43ac64fbb8983e6f)
+[11:02:16.839] [INFO] [engineExecutor.cpp:400:captureGraph] captured graph (hash=0xe045a3e9fe64ca6)
+[11:02:16.859] [INFO] [engineExecutor.cpp:400:captureGraph] captured graph (hash=0x5af5ba55423aacfd)
+[11:02:16.879] [INFO] [engineExecutor.cpp:400:captureGraph] captured graph (hash=0xf7686d491940422f)
+[11:02:16.899] [INFO] [engineExecutor.cpp:400:captureGraph] captured graph (hash=0xb5684353436c965d)
+[11:02:16.919] [INFO] [engineExecutor.cpp:400:captureGraph] captured graph (hash=0xff7b84b2d80f72bc)
+[11:02:16.920] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:17.269] [INFO] [engineExecutor.cpp:400:captureGraph] captured graph (hash=0x3cb4eb26099bed68)
+[11:02:17.269] [INFO] [dflashDecoder.cpp:1262:captureCudaGraphs] DFlashDecoder: CUDA graph capture complete (draft=ok, baseVerify=ok)
+[11:02:17.269] [INFO] [decoderRegistry.cpp:138:captureCudaGraphs] Successfully captured decoding CUDA graphs for active decoding strategies.
+[11:02:17.269] [INFO] [llm_inference.cpp:1708:main] Starting warmup with 1 runs using the first request...
+[11:02:17.296] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:17.528] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:17.533] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:17.634] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:29.395] [INFO] [llm_inference.cpp:1730:main] Warmup of 1 runs completed. Starting actual benchmark runs...
+[11:02:29.395] [INFO] [llm_inference.cpp:1755:main] Processing 8 batched requests...
+[11:02:29.395] [INFO] [llm_inference.cpp:1765:main] Progress: 1/8 (12.500000%)
+[11:02:29.403] [INFO] [llmRankRuntime.cpp:2717:multiModalRuntimePreprocess] Encoder embedding cache HIT for all 1 images — skipping ViT encoder execution
+[11:02:29.403] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:29.608] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:29.611] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:29.712] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:41.479] [INFO] [llm_inference.cpp:1765:main] Progress: 2/8 (25.000000%)
+[11:02:41.488] [INFO] [llmRankRuntime.cpp:2717:multiModalRuntimePreprocess] Encoder embedding cache HIT for all 1 images — skipping ViT encoder execution
+[11:02:41.488] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:41.694] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:41.697] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:41.797] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:53.748] [INFO] [llm_inference.cpp:1765:main] Progress: 3/8 (37.500000%)
+[11:02:53.756] [INFO] [llmRankRuntime.cpp:2717:multiModalRuntimePreprocess] Encoder embedding cache HIT for all 1 images — skipping ViT encoder execution
+[11:02:53.756] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:53.962] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:53.965] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:02:54.066] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:01.246] [INFO] [llm_inference.cpp:1765:main] Progress: 4/8 (50.000000%)
+[11:03:01.254] [INFO] [llmRankRuntime.cpp:2717:multiModalRuntimePreprocess] Encoder embedding cache HIT for all 1 images — skipping ViT encoder execution
+[11:03:01.254] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:01.458] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:01.462] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:01.562] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:12.560] [INFO] [llm_inference.cpp:1765:main] Progress: 5/8 (62.500000%)
+[11:03:12.568] [INFO] [llmRankRuntime.cpp:2717:multiModalRuntimePreprocess] Encoder embedding cache HIT for all 1 images — skipping ViT encoder execution
+[11:03:12.568] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:12.771] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:12.774] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:12.875] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:19.767] [INFO] [llm_inference.cpp:1765:main] Progress: 6/8 (75.000000%)
+[11:03:19.775] [INFO] [llmRankRuntime.cpp:2717:multiModalRuntimePreprocess] Encoder embedding cache HIT for all 1 images — skipping ViT encoder execution
+[11:03:19.775] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:19.978] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:19.981] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:20.082] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:30.125] [INFO] [llm_inference.cpp:1765:main] Progress: 7/8 (87.500000%)
+[11:03:30.132] [INFO] [llmRankRuntime.cpp:2717:multiModalRuntimePreprocess] Encoder embedding cache HIT for all 1 images — skipping ViT encoder execution
+[11:03:30.132] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:30.336] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:30.340] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:30.441] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:36.960] [INFO] [llm_inference.cpp:1765:main] Progress: 8/8 (100.000000%)
+[11:03:36.968] [INFO] [llmRankRuntime.cpp:2717:multiModalRuntimePreprocess] Encoder embedding cache HIT for all 1 images — skipping ViT encoder execution
+[11:03:36.968] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:37.173] [INFO] [TensorRT] Switching optimization profile from: 1 to 0. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:37.176] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:37.277] [INFO] [TensorRT] Switching optimization profile from: 0 to 1. Please ensure there are no enqueued operations pending in this context prior to switching profiles
+[11:03:48.939] [INFO] [llm_inference.cpp:2144:main] Processing complete: 8/8 batched requests successful
+[11:03:48.940] [INFO] [llm_inference.cpp:2294:main] All responses exported to: <board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/mm-bench-spec-on-r1-output.json

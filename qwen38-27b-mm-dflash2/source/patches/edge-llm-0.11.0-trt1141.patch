@@ -1,0 +1,36 @@
+diff --git a/cpp/builder/llmBuilder.cpp b/cpp/builder/llmBuilder.cpp
+index e88faab..6774d83 100644
+--- a/cpp/builder/llmBuilder.cpp
++++ b/cpp/builder/llmBuilder.cpp
+@@ -1171,7 +1171,8 @@ bool LLMBuilder::setupVanillaProfiles(nvinfer1::IOptimizationProfile& contextPro
+         createDims({prefill.min.numSequences}), createDims({prefill.opt.numSequences}),
+         createDims({prefill.max.numSequences}));
+     result &= setOptimizationProfile(&generationProfile, binding_names::kContextSequenceCountCarrier, createDims({0}),
+-        createDims({0}), createDims({codePredictor ? decode.max.numSequences : 0}));
++        createDims({codePredictor ? decode.opt.numSequences : 1}),
++        createDims({codePredictor ? decode.max.numSequences : 1}));
+     result
+         &= setOptimizationProfile(&contextProfile, binding_names::kLogitsIndices, createDims({prefill.min.logitsRows}),
+             createDims({prefill.opt.logitsRows}), createDims({prefill.max.logitsRows}));
+@@ -1239,7 +1240,7 @@ bool LLMBuilder::setupSpecDecodeProfiles(nvinfer1::IOptimizationProfile& context
+     result &= setOptimizationProfile(&contextProfile, binding_names::kContextSequenceCountCarrier, createDims({1}),
+         createDims({contextOptSequences}), createDims({contextOptSequences}));
+     result &= setOptimizationProfile(&generationProfile, binding_names::kContextSequenceCountCarrier, createDims({0}),
+-        createDims({0}), createDims({0}));
++        createDims({1}), createDims({1}));
+     if (hasInputBinding(network, binding_names::kLogitsIndices))
+     {
+         result &= setOptimizationProfile(&contextProfile, binding_names::kLogitsIndices,
+diff --git a/cpp/kernels/moe/moeTopkSoftmaxKernels.cu b/cpp/kernels/moe/moeTopkSoftmaxKernels.cu
+index 2895b3c..54b1544 100644
+--- a/cpp/kernels/moe/moeTopkSoftmaxKernels.cu
++++ b/cpp/kernels/moe/moeTopkSoftmaxKernels.cu
+@@ -71,7 +71,7 @@ static constexpr float TOPK_MASK_VALUE = -10000.f;
+ #if defined(CUDA_VERSION) && CUDA_VERSION >= 13030
+ using MaxReduceOp = ::cuda::maximum<>;
+ using MinReduceOp = ::cuda::minimum<>;
+-#elif defined(CUDA_VERSION) && CUDA_VERSION >= 12090
++#elif defined(CUDA_VERSION) && CUDA_VERSION >= 12090 && CUDA_VERSION < 13010
+ using MaxReduceOp = cuda::maximum<>;
+ using MinReduceOp = cuda::minimum<>;
+ #else

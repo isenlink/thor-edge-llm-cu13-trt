@@ -1,0 +1,1051 @@
+10:36:55  INFO      tensorrt_edgellm.scripts.export: ============================================================
+10:36:55  INFO      tensorrt_edgellm.scripts.export: Model type    : qwen3_5
+10:36:55  INFO      tensorrt_edgellm.scripts.export: Checkpoint    : <model-lib>/RadixArk-Qwen3.8-27B-NVFP4
+10:36:55  INFO      tensorrt_edgellm.scripts.export: Output dir    : <build-host>/trt11-eval/export-v11-visual-r1
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   thinker        : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   mtp_draft      : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   mtp_draft      : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   dflash_draft   : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   jetspec_draft  : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   dspark_draft   : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   talker         : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   code_predictor : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   visual         : yes
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   audio          : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   rnnt_decoder   : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   code2wav       : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   action         : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: FP8 embedding : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: MTP capable   : yes
+10:36:55  INFO      tensorrt_edgellm.scripts.export: MTP export    : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: Gemma4 MTP    : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: DFlash base   : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: DFlash draft  : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: JetSpec base  : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: JetSpec draft : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: DSpark base   : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: DSpark draft  : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: Reduced vocab : no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: Draft reduced vocab: no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: External weights: no
+10:36:55  INFO      tensorrt_edgellm.scripts.export: TP size       : 1
+10:36:55  INFO      tensorrt_edgellm.scripts.export: ============================================================
+10:36:55  INFO      tensorrt_edgellm.scripts.export: Loading safetensors weights ...
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   Loading shard: model-00001-of-00003.safetensors
+10:36:55  INFO      tensorrt_edgellm.scripts.export:   Loading shard: model-00002-of-00003.safetensors
+10:36:56  INFO      tensorrt_edgellm.scripts.export:   Loading shard: model-00003-of-00003.safetensors
+<build-host>/edgellm011-host-venv/lib/python3.12/site-packages/modelopt/torch/__init__.py:51: UserWarning: transformers 5.14.1 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+10:37:01  INFO      tensorrt_edgellm.scripts.export: [Visual] Exporting qwen3_5 visual encoder to <build-host>/trt11-eval/export-v11-visual-r1/visual/model.onnx
+10:37:01  INFO      tensorrt_edgellm.onnx.export_encoder: Building qwen3_5 visual model ...
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:01  INFO      tensorrt_edgellm.models.ops: Using attention plugin or non-fused attention
+10:37:03  INFO      tensorrt_edgellm.checkpoint.repacking: Repacked GPTQ weights
+10:37:03  INFO      tensorrt_edgellm.onnx.export_encoder: Exporting ONNX to <build-host>/trt11-eval/export-v11-visual-r1/visual/model.onnx (opset 24) ...
+/usr/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+10:37:23  INFO      onnx_ir.passes.common.unused_removal: No unused functions to remove
+10:37:23  INFO      onnx_ir.passes.common.unused_removal: Removed 25 unused nodes
+10:37:23  INFO      onnx_ir.passes.common.unused_removal: No unused functions to remove
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_Shape_2' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_view' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_embedding' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_slice_1' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_cat' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_4' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_8' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_12' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_16' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_20' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_24' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_28' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_32' because it is graph input to preserve graph signature
+10:37:23  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_36' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_40' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_44' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_48' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_52' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_56' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_60' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_64' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_68' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_72' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_76' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_80' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_84' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_88' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_92' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_96' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_100' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_104' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_108' because it is graph input to preserve graph signature
+10:37:24  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:24  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:24  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:24  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:24  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:24  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:24  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:24  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:24  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:24  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:25  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:26  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:27  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:28  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:28  INFO      onnx_ir.passes.common.unused_removal: Removed 671 unused nodes
+10:37:28  INFO      onnxscript.rewriter: Applied 55 of general pattern rewrite rules.
+10:37:28  INFO      onnx_ir.passes.common.unused_removal: No unused functions to remove
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_Shape_2' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_view' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_embedding' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_Identity_2158' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_unsqueeze' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'node_cat' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_4' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_8' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_12' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_16' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_20' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_24' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_28' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_32' because it is graph input to preserve graph signature
+10:37:28  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_36' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_40' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_44' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_48' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_52' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_56' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_60' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_64' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_68' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_72' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_76' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_80' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_84' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_88' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_92' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_96' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_100' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_104' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.optimizer._constant_folding: Skipping constant folding for node 'n0_108' because it is graph input to preserve graph signature
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:29  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:30  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'end' is less than the shape of the specified axis.
+10:37:31  INFO      onnxscript.rewriter.rules.common._collapse_slices: The value 'start' is not 0.
+10:37:31  INFO      onnx_ir.passes.common.unused_removal: Removed 55 unused nodes
+10:37:31  INFO      onnx_ir.passes.common.unused_removal: No unused functions to remove
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_39' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_62' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_68' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_72' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_75' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_78' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_82' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_85' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_88' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_95' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_98' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_101' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_104' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_113' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_116' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_119' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_123' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_126' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_129' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_133' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_136' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_139' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_143' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_146' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_149' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_156' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_159' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_162' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_165' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_174' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_177' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_180' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_184' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_187' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_190' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_194' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_197' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_200' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_204' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_207' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_210' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_217' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_220' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_223' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_226' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_235' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_238' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_241' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_245' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_248' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_251' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_255' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_258' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_261' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_265' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_268' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_271' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_278' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_281' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_284' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_287' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_296' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_299' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_302' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_306' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_309' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_312' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_316' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_319' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_322' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_326' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_329' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_332' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_339' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_342' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_345' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_348' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_357' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_360' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_363' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_367' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_370' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_373' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_377' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_380' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_383' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_387' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_390' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_393' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_400' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_403' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_406' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_409' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_418' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_421' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_424' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_428' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_431' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_434' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_438' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_441' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_444' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_448' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_451' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_454' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_461' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_464' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_467' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_470' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_479' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_482' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_485' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_489' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_492' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_495' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_499' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_502' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_505' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_509' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_512' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_515' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_522' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_525' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_528' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_531' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_540' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_543' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_546' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_550' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_553' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_556' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_560' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_563' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_566' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_570' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_573' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_576' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_583' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_586' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_589' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_592' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_601' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_604' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_607' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_611' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_614' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_617' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_621' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_624' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_627' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_631' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_634' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_637' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_644' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_647' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_650' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_653' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_662' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_665' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_668' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_672' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_675' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_678' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_682' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_685' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_688' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_692' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_695' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_698' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_705' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_708' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_711' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_714' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_723' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_726' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_729' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_733' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_736' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_739' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_743' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_746' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_749' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_753' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_756' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_759' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_766' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_769' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_772' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_775' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_784' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_787' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_790' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_794' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_797' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_800' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_804' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_807' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_810' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_814' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_817' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_820' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_827' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_830' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_833' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_836' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_845' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_848' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_851' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_855' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_858' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_861' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_865' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_868' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_871' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_875' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_878' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_881' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_888' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_891' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_894' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_897' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_906' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_909' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_912' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_916' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_919' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_922' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_926' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_929' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_932' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_936' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_939' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_942' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_949' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_952' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_955' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_958' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_967' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_970' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_973' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_977' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_980' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_983' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_987' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_990' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_993' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_997' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1000' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1003' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1010' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1013' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1016' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1019' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1028' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1031' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1034' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1038' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1041' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1044' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1048' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1051' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1054' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1058' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1061' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1064' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1071' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1074' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1077' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1080' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1089' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1092' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1095' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1099' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1102' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1105' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1109' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1112' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1115' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1119' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1122' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1125' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1132' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1135' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1138' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1141' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1150' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1153' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1156' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1160' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1163' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1166' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1170' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1173' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1176' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1180' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1183' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1186' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1193' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1196' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1199' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1202' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1211' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1214' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1217' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1221' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1224' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1227' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1231' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1234' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1237' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1241' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1244' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1247' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1254' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1257' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1260' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1263' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1272' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1275' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1278' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1282' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1285' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1288' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1292' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1295' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1298' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1302' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1305' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1308' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1315' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1318' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1321' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1324' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1333' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1336' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1339' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1343' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1346' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1349' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1353' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1356' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1359' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1363' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1366' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1369' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1376' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1379' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1382' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1385' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1394' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1397' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1400' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1404' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1407' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1410' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1414' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1417' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1420' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1424' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1427' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1430' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1437' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1440' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1443' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1446' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1455' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1458' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1461' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1465' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1468' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1471' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1475' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1478' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1481' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1485' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1488' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1491' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1498' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1501' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1504' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1507' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1516' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1519' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1522' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1526' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1529' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1532' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1536' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1539' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1542' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1546' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1549' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1552' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1559' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1562' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1565' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1568' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1577' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1580' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1583' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1587' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1590' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1593' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1597' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1600' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1603' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1607' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1610' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1613' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1620' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1623' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1626' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1629' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1638' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1641' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1644' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1648' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1651' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1654' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1658' with existing initializer 'val_51'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1661' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1664' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1668' with existing initializer 'val_55'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1671' with existing initializer 'val_65'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1674' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1681' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1684' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1687' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1690' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_31' with existing initializer 'val_58'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_69' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_79' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_89' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_92' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_96' with existing initializer 'val_37'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_102' with existing initializer 'val_37'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_108' with existing initializer 'val_44'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_109' with existing initializer 'val_45'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_120' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_130' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_140' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_150' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_153' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_157' with existing initializer 'val_37'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_163' with existing initializer 'val_37'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_169' with existing initializer 'val_44'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_170' with existing initializer 'val_45'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_181' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_191' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_201' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_211' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_214' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_218' with existing initializer 'val_37'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_224' with existing initializer 'val_37'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_230' with existing initializer 'val_44'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_231' with existing initializer 'val_45'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_242' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_252' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_262' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_272' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_275' with existing initializer 'val_36'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_279' with existing initializer 'val_37'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_285' with existing initializer 'val_37'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_291' with existing initializer 'val_44'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_292' with existing initializer 'val_45'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_303' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_313' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_323' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_333' with existing initializer 'val_59'
+10:37:31  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_336' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_340' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_346' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_352' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_353' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_364' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_374' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_384' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_394' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_397' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_401' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_407' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_413' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_414' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_425' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_435' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_445' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_455' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_458' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_462' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_468' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_474' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_475' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_486' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_496' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_506' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_516' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_519' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_523' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_529' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_535' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_536' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_547' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_557' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_567' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_577' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_580' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_584' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_590' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_596' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_597' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_608' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_618' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_628' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_638' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_641' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_645' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_651' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_657' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_658' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_669' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_679' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_689' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_699' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_702' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_706' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_712' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_718' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_719' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_730' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_740' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_750' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_760' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_763' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_767' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_773' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_779' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_780' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_791' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_801' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_811' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_821' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_824' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_828' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_834' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_840' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_841' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_852' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_862' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_872' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_882' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_885' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_889' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_895' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_901' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_902' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_913' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_923' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_933' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_943' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_946' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_950' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_956' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_962' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_963' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_974' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_984' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_994' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1004' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1007' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1011' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1017' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1023' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1024' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1035' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1045' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1055' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1065' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1068' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1072' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1078' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1084' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1085' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1096' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1106' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1116' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1126' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1129' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1133' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1139' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1145' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1146' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1157' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1167' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1177' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1187' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1190' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1194' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1200' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1206' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1207' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1218' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1228' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1238' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1248' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1251' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1255' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1261' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1267' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1268' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1279' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1289' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1299' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1309' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1312' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1316' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1322' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1328' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1329' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1340' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1350' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1360' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1370' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1373' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1377' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1383' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1389' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1390' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1401' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1411' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1421' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1431' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1434' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1438' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1444' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1450' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1451' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1462' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1472' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1482' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1492' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1495' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1499' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1505' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1511' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1512' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1523' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1533' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1543' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1553' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1556' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1560' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1566' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1572' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1573' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1584' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1594' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1604' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1614' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1617' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1621' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1627' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1633' with existing initializer 'val_44'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1634' with existing initializer 'val_45'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1645' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1655' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1665' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1675' with existing initializer 'val_59'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1678' with existing initializer 'val_36'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1682' with existing initializer 'val_37'
+10:37:32  INFO      onnx_ir.passes.common.initializer_deduplication: Replaced initializer 'val_1688' with existing initializer 'val_37'
+<build-host>/edgellm011-host-venv/lib/python3.12/site-packages/torch/onnx/_internal/exporter/_onnx_program.py:486: UserWarning: # The axis name: total_tokens will not be used, since it shares the same shape constraints with another axis: total_tokens.
+  rename_mapping = _dynamic_shapes.create_rename_mapping(
+10:37:33  INFO      tensorrt_edgellm.onnx.export_encoder: Export complete: <build-host>/trt11-eval/export-v11-visual-r1/visual/model.onnx
+10:37:33  INFO      tensorrt_edgellm.scripts.export: [Visual] Done: <build-host>/trt11-eval/export-v11-visual-r1/visual/model.onnx
+10:37:33  INFO      tensorrt_edgellm.scripts.export: [Visual] Copied preprocessor_config.json to <build-host>/trt11-eval/export-v11-visual-r1/visual
+10:37:33  INFO      tensorrt_edgellm.scripts.export: [Visual] Wrote config.json: <build-host>/trt11-eval/export-v11-visual-r1/visual/config.json
+[torch.onnx] Obtain model graph for `Qwen3_5VLVisualModel([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `Qwen3_5VLVisualModel([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+
+============================================================
+Export complete
+  output dir: <build-host>/trt11-eval/export-v11-visual-r1
+  visual         : <build-host>/trt11-eval/export-v11-visual-r1/visual/model.onnx  (2.4 MB)
+============================================================

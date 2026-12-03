@@ -1,0 +1,31 @@
+{
+    "input_file": "<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/mm-smoke-input.json",
+    "responses": [
+        {
+            "batch_idx": 0,
+            "finish_reason": "max-length",
+            "formatted_complete_request": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Briefly describe this image in Chinese.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+            "formatted_system_prompt": "",
+            "generated_token_count": 64,
+            "messages": [
+                {
+                    "content": [
+                        {
+                            "image": "<board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/smoke-test-portrait.jpg",
+                            "type": "image"
+                        },
+                        {
+                            "text": "Briefly describe this image in Chinese.",
+                            "type": "text"
+                        }
+                    ],
+                    "role": "user"
+                }
+            ],
+            "output_text": "这张图片展示了一位年轻女性坐在床上的温馨场景。她留着深棕色的长卷发，身穿一件带有蕾丝花边的白色吊带睡裙，面带温柔的微笑，直视镜头。背景是柔和的暖色调灯光，床头上方挂着一串小灯泡，旁边有一盏亮着的台灯，营造出一种舒适",
+            "request_idx": 0,
+            "spec_acceptance_length": 1.7297297716140747,
+            "spec_verify_count": 37
+        }
+    ]
+}

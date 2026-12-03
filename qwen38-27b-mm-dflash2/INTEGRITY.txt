@@ -1,0 +1,1 @@
+external checksum file generated outside manifest self-reference

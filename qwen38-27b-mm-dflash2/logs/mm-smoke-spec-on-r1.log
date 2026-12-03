@@ -1,0 +1,14 @@
+[10:59:35.293] [INFO] [llm_inference.cpp:836:parseLLMInferenceArgs] args.inputFile: <board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/mm-smoke-input.json
+[10:59:35.293] [INFO] [llm_inference.cpp:842:parseLLMInferenceArgs] args.engineDir: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base
+[10:59:35.293] [INFO] [llm_inference.cpp:850:parseLLMInferenceArgs] args.multimodalEngineDir: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7-multimodal
+[10:59:35.293] [INFO] [llm_inference.cpp:858:parseLLMInferenceArgs] args.outputFile: <board>/trt1141-eval/trt1141-cu134-eval-20261202/logs-v7/mm-smoke-spec-on-r1-output.json
+[10:59:35.293] [INFO] [trtUtils.h:71:loadEdgellmPluginLib] EDGELLM_PLUGIN_PATH: <board>/trt1141-eval/trt1141-cu134-eval-20261202/edgellm-patch-v7/libNvInfer_edgellm_plugin.so.1.0
+[10:59:35.336] [INFO] [llm_inference.cpp:1519:main] Successfully parsed 0 LoRA weights from input file.
+[10:59:35.336] [INFO] [llm_inference.cpp:1520:main] Successfully parsed 1 batches of requests from input file.
+[10:59:37.341] [INFO] [llmRuntimeUtils.cpp:936:loadEmbeddingTable] Loaded FP16 embedding: [248320, 5120]
+[10:59:37.341] [INFO] [llmEngineConfig.cpp:789:parseEngineConfig] reading <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/config.json
+[10:59:37.342] [INFO] [llmRuntimeUtils.cpp:636:collectRopeConfig] Collected rope config: RopeConfig:  type: MRope  rotaryScale: 1  rotaryTheta: 1e+07  partialRotaryFactor: 1  maxPositionEmbeddings: 262144
+[10:59:37.342] [INFO] [llmEngineConfig.cpp:1015:parseEngineConfig] LLMEngineConfig{ hiddenSize=5120 vocabSize=248320 outputVocabSize=248320 numDecoderLayers=64 numAttentionLayers=16 numKVHeads=4 headDim=256 rotaryDim=64 maxBatch=1 maxInputLen=8448 maxKVCapacity=205824 kvPoolPages=1608 numSwaPages=0 swaKVCacheMode=full pleEnabled=false numPleInputs=0 pleHiddenSize=0 isSpecDecodeBase=true specDecodeType=3 loraRank=0 numLinearAttnLayers=48 recurrentStateDtype=0 convStateDtype=1 maxVerifyTreeSize=16 specDraftBlockSize=8 specDraftMaskTokenId=248070 specTargetLayerIds=5 eosTokenIds=[248046,248044] }
+[10:59:37.343] [INFO] [engineExecutor.cpp:156:TrtEngineExecutor] loading engine file: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/llm.engine
+[10:59:37.345] [ERROR] [modelArtifacts.cpp:238:loadFromEngineDir] Failed to initialize base EngineExecutor: Failed to open engine file: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/llm.engine: No such file or directory
+[10:59:37.378] [ERROR] [llm_inference.cpp:1631:main] Failed to initialize runtime: Failed to initialize base EngineExecutor: Failed to open engine file: <board>/trt1141-eval/trt1141-cu134-eval-20261202/engines-v7/base/llm.engine: No such file or directory

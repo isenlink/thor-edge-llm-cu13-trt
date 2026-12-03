@@ -1,0 +1,113 @@
+{
+  "benchmark": "<build-host>/trt11-eval/BENCHMARK-AB-v1-20261203.json",
+  "spec_trial": "candidate-bench-v1-spec-on-r1",
+  "vanilla_trial": "candidate-bench-v1-vanilla-r1",
+  "outputs_identical": false,
+  "diverged_requests": 8,
+  "requests": [
+    {
+      "request_idx": 0,
+      "spec_output_chars": 1247,
+      "vanilla_output_chars": 1035,
+      "spec_output_sha256": "3f6e7a87a7d08af8190d9f945129e748075668149c878f4bc29cf7541c25e8b7",
+      "vanilla_output_sha256": "b2561560f18be98e733683d93981a3eb6f8f21a8d5dee37a1eefff99e84f1f31",
+      "spec_acceptance_length": 3.047619104385376,
+      "spec_verify_count": 84,
+      "common_prefix_chars": 97,
+      "divergence_char_index": 97,
+      "spec_context": "yment Plan: Safety-Critical Inference Service (SCIS)\n\n## 1. Executive Summary & Architecture Overview\n\nThis document outlines the deployment strategy for a safety-critical inference service (e.g., autonomous vehicle perception, medical diag",
+      "vanilla_context": "yment Plan: Safety-Critical Inference Service (SCIS)\n\n## 1. Executive Summary & Scope\nThis document outlines the deployment architecture, operational controls, and failure handling protocols for a safety-critical inference service. The syst"
+    },
+    {
+      "request_idx": 1,
+      "spec_output_chars": 462,
+      "vanilla_output_chars": 437,
+      "spec_output_sha256": "1b9bb80fa6e9b86646ba78996b203eb01f401b401b8e0275444c67736c7b88b5",
+      "vanilla_output_sha256": "106ef247d8229dae3f5cb0e412afbdd3603f2988e79bb41d252eed1f05d040e5",
+      "spec_acceptance_length": 2.4854369163513184,
+      "spec_verify_count": 103,
+      "common_prefix_chars": 82,
+      "divergence_char_index": 82,
+      "spec_context": "车载推理平台（In-Vehicle Inference Platform）的灰度发布方案，必须充分考虑车端环境的特殊性：**资源受限（CPU/GPU/NPU算力有限）、网络不稳定（蜂窝网络波动）、安全性要求极高（功能安全ISO 26262）以及实时性要求（毫秒级延迟）**。\n\n以下是一套详细、可落地的灰度发布方案，涵盖你要求的五个核心维度。\n\n---\n\n### 一、 总体架构与发布策略\n\n**核心原则**：\n1.  **双活/热备机制**：车端通常保留旧版本模型/服务在内存或",
+      "vanilla_context": "车载推理平台（In-Vehicle Inference Platform）的灰度发布方案，必须充分考虑车端环境的特殊性：**资源受限（CPU/GPU/NPU算力、内存、存储）、网络不稳定（4G/5G/Wi-Fi）、安全性要求极高（ISO 26262/ISO 21434）以及实时性要求（毫秒级响应）**。\n\n以下是一套详细的、工程可落地的灰度发布方案，涵盖你要求的五个核心维度。\n\n---\n\n### 一、 总体架构与发布策略\n\n车载推理平台通常采用 **“云端下发 + 车端验证 "
+    },
+    {
+      "request_idx": 2,
+      "spec_output_chars": 1010,
+      "vanilla_output_chars": 1026,
+      "spec_output_sha256": "5047874cc746ce74b1f77e90795573f11d78f70f1874736d475f41de711bb26a",
+      "vanilla_output_sha256": "e9959dff73141c5e94b99f8c88f6c0693940291c465fdb291518ccb9a0d91b4c",
+      "spec_acceptance_length": 3.3246753215789795,
+      "spec_verify_count": 77,
+      "common_prefix_chars": 74,
+      "divergence_char_index": 74,
+      "spec_context": "# Deterministic Benchmark Protocol: Speculative Decoding vs. Vanilla Decoder\n\n## 1. Objective\n\nTo rigorously and reproducibly compare the **throughput**, **latency**, and **output fidelity** of a speculative decoding system (with a dr",
+      "vanilla_context": "# Deterministic Benchmark Protocol: Speculative Decoding vs. Vanilla Decoding\n\n## 1. Objective\n\nTo rigorously and reproducibly compare the **throughput**, **latency**, and **output fidelity** of a speculative decoding system (e.g., us"
+    },
+    {
+      "request_idx": 3,
+      "spec_output_chars": 1188,
+      "vanilla_output_chars": 1032,
+      "spec_output_sha256": "a7dad141fc0a549feeed8bf24abd8555654a06eadc099f7e01c5188fbae95a4f",
+      "vanilla_output_sha256": "95d79e9e2e7a7d9ada504a74c158810139fe8d56547821ddb5209f3186442011",
+      "spec_acceptance_length": 3.160493850708008,
+      "spec_verify_count": 81,
+      "common_prefix_chars": 22,
+      "divergence_char_index": 22,
+      "spec_context": "```python\n\"\"\"\nService-state JSON validator for A/B trial pre-checks.\n\nThis module provides a robust validation function that inspects a service-state\nJSON file before an A/B trial be",
+      "vanilla_context": "```python\n\"\"\"\nService-State JSON Validator for A/B Trials.\n\nThis module provides a robust validation function that checks a service-state\nJSON file before an A/B trial begins. It val"
+    },
+    {
+      "request_idx": 4,
+      "spec_output_chars": 1161,
+      "vanilla_output_chars": 1121,
+      "spec_output_sha256": "b50353f37f9a1e7f81fd008ad29d1ce0fd4db31d9c94a7e3340bc82775ff167c",
+      "vanilla_output_sha256": "24cb4b3dc1a951d8be2562c9940da1a4d651f2627482dc1c712042acd77d9fc0",
+      "spec_acceptance_length": 2.7826087474823,
+      "spec_verify_count": 92,
+      "common_prefix_chars": 19,
+      "divergence_char_index": 19,
+      "spec_context": "Analyzing a global out-of-memory (OOM) event during a large engine build is a complex task because it involves the interplay between user-space application behavior, kernel memory",
+      "vanilla_context": "Analyzing a global Out-of-Memory (OOM) event during a large engine build is a complex forensic task because the failure is rarely caused by a single leak. Instead, it is usually t"
+    },
+    {
+      "request_idx": 5,
+      "spec_output_chars": 510,
+      "vanilla_output_chars": 488,
+      "spec_output_sha256": "f2bd5227e5173a344958f99f52db500f0ce8066d7e5c4604653edc8c540e9e50",
+      "vanilla_output_sha256": "c77660ab90c290f195b36b9603a34efdfc202df75a87f248d0c353cfb27faab0",
+      "spec_acceptance_length": 2.7234041690826416,
+      "spec_verify_count": 94,
+      "common_prefix_chars": 59,
+      "divergence_char_index": 59,
+      "spec_context": "以下是一个针对推理结果（Inference Output）的**严格质量验收流程（QA Protocol）**。该流程旨在通过自动化脚本与人工抽检相结合的方式，确保大语言模型（LLM）或推理引擎输出的高可靠性。\n\n---\n\n### **推理结果质量验收流程 (v1.0)**\n\n#### **核心原则**\n1. **零容忍幻觉**：事实性错误直接判定为失败。\n2. **确定性优先**：相同输入必须产生逻辑一致的结果（在允许随机性范围内）",
+      "vanilla_context": "以下是一个针对推理结果（Inference Output）的**严格质量验收流程（QA Protocol）**。该流程适用于大语言模型（LLM）或复杂推理系统的输出评估，旨在确保结果在语义、格式、真实性、稳定性及异常处理方面达到生产级标准。\n\n---\n\n### **推理结果质量验收流程（v1.0）**\n\n#### **核心原则**\n1. **零容忍幻觉**：任何无依据的事实性错误直接判定为失败。\n2. **确定性优先**：相同输入在相"
+    },
+    {
+      "request_idx": 6,
+      "spec_output_chars": 1000,
+      "vanilla_output_chars": 1005,
+      "spec_output_sha256": "fa652972dbd98271a1f4d067dfb6a4579a46a5dddf4077ecaf620d49e962c12f",
+      "vanilla_output_sha256": "1d59f9d7ff50eeeea00d403bccc4398c4172ca0d764a28ea2cdd6fe13400f8bc",
+      "spec_acceptance_length": 2.909090995788574,
+      "spec_verify_count": 88,
+      "common_prefix_chars": 94,
+      "divergence_char_index": 94,
+      "spec_context": "iew: CUDA Service Failure Due to System OOM Killer\n\n**Incident ID:** INC-2023-10-042  \n**Date:** October 4, 2023  \n**Severity:** SEV-2 (Service Degradation/Outage)  \n**Service Affected:** `cuda-inference-service`  \n**Duration:** 14 minutes ",
+      "vanilla_context": "iew: CUDA Service Failure Due to System OOM Killer\n\n**Incident ID:** INC-2023-1042\n**Date:** October 24, 2023\n**Severity:** High (Service Downtime)\n**Status:** Resolved\n\n## 1. Executive Summary\nOn October 24, 2023, at 14:32 UTC, the primary"
+    },
+    {
+      "request_idx": 7,
+      "spec_output_chars": 624,
+      "vanilla_output_chars": 658,
+      "spec_output_sha256": "0247113d74505204ecc768567fb72b476850adcfa39d9978e70cb42684860b4a",
+      "vanilla_output_sha256": "e266c383a4d85c4414b299317148abe59a1dcf5ffc611f4813f3a54e85a2a379",
+      "spec_acceptance_length": 5.224489688873291,
+      "spec_verify_count": 49,
+      "common_prefix_chars": 42,
+      "divergence_char_index": 42,
+      "spec_context": "```json\n{\n  \"trial_id\": \"bench-20231027-001\",\n  \"engine\": \"llama-3-70b-instruct\",\n  \"input_sha256\": \"a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2\",\n  \"hugepage_gate\": true,\n  \"timeou",
+      "vanilla_context": "```json\n{\n  \"trial_id\": \"bench-20231027-0042\",\n  \"engine\": \"llama-3-70b-instruct\",\n  \"input_sha256\": \"a1b2c3d4e5f67890abcdef1234567890abcdef1234567890abcdef1234567890\",\n  \"hugepage_gate\": true,\n  \"timeo"
+    }
+  ]
+}
