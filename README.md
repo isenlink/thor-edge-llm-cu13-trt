@@ -4,7 +4,7 @@ APEX Qwen3.8-35B Abliterated（MoE 128 experts）在 NVIDIA Thor（sm_110）上�
 **TensorRT 11.4.1 + CUDA 13.2 兼容层（cu13 栈）** 运行的完整工具链与文档。
 
 - 归档日期：2026-12-03
-- 测试机：Thor T5000（sm_110，24GB 统一内存）
+- 测试机：Thor（sm_110）
 - 模型：APEX Qwen3.8-35B Abliterated，NVFP4 量化（权重不在此包内）
 - 测速定稿：`docs/APEX-QWEN38-35B-BENCH-FINAL.md`
 
