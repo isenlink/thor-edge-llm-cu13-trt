@@ -1,0 +1,11 @@
+--- <build-host>/Thor-256k-opt-20261207/backups/contextCacheCoordinator.cpp.orig	2026-12-07 16:31:47.255451981 +0800
++++ <build-host>/thor-driveos/trt-edge-llm-v0120/repo.git/cpp/runtime/state/contextCache/contextCacheCoordinator.cpp	2026-12-07 17:15:56.677286291 +0800
+@@ -1129,7 +1129,7 @@
+     , mDraftPageTable(resources.draftPageTable)
+     , mStream(stream)
+     , mSynchronizer(std::move(synchronizer))
+-    , mMaxPrefillLength(deployment.base.maxSupportedInputLength)
++    , mMaxPrefillLength(deployment.base.maxKVCacheCapacity)
+ {
+     ELLM_CHECK(config.enabled, "ContextCacheCoordinator requires an enabled ContextCacheConfig");
+     if (isSpecDeployment())

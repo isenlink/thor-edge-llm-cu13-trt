@@ -1,0 +1,172 @@
+--- <build-host>/Thor-256k-opt-20261207/backups/contextCacheCoordinator.cpp.orig	2026-12-07 16:31:47.255451981 +0800
++++ <build-host>/thor-driveos/trt-edge-llm-v0120/repo.git/cpp/runtime/state/contextCache/contextCacheCoordinator.cpp	2026-12-07 16:32:16.324396739 +0800
+@@ -1129,7 +1129,9 @@
+     , mDraftPageTable(resources.draftPageTable)
+     , mStream(stream)
+     , mSynchronizer(std::move(synchronizer))
+-    , mMaxPrefillLength(deployment.base.maxSupportedInputLength)
++    , mMaxPrefillLength((deployment.maxRuntimeBatchSize() == 1)
++          ? deployment.base.maxKVCacheCapacity
++          : deployment.base.maxSupportedInputLength)
+ {
+     ELLM_CHECK(config.enabled, "ContextCacheCoordinator requires an enabled ContextCacheConfig");
+     if (isSpecDeployment())
+--- <build-host>/Thor-256k-opt-20261207/backups/llmRankRuntime.cpp.pre-v4	2026-12-07 16:31:47.259594461 +0800
++++ <build-host>/thor-driveos/trt-edge-llm-v0120/repo.git/cpp/runtime/llmRankRuntime.cpp	2026-12-07 16:32:16.329236826 +0800
+@@ -4540,6 +4540,156 @@
+     // a replayed tail. The shared native chat-template renderer computes the tail before dispatching to ranks.
+     bool const hasVolatileTail = batchSize == 1 && replayTailLength > 0 && suffixLensOrig[0] > replayTailLength;
+ 
++    int32_t const chunkMax = mDeployment.draft.has_value()
++        ? std::min(mDeployment.base.maxSupportedInputLength, mDeployment.draft->maxSupportedInputLength)
++        : mDeployment.base.maxSupportedInputLength;
++    if (batchSize == 1)
++    {
++        bool const needsFoldFirst = reuseLengths[0] > 0 && mSpecFutureDependencyTokens > 0;
++        int32_t const firstChunkCap = needsFoldFirst ? std::max(1, chunkMax - 1) : chunkMax;
++        int32_t const predChunkLen = hasVolatileTail ? (suffixLensOrig[0] - replayTailLength) : suffixLensOrig[0];
++        bool const needChunking = hasVolatileTail
++            ? (predChunkLen > firstChunkCap || replayTailLength > chunkMax)
++            : (suffixLensOrig[0] > firstChunkCap);
++        if (needChunking)
++        {
++            std::vector<int32_t> const completeSuffix = context.tokenIds[0];
++            LOG_INFO("Running chunked hybrid+spec prefill: inputLen=%d reuseLen=%d suffixLen=%d tail=%d chunkMax=%d",
++                inputLengths[0], reuseLengths[0], suffixLensOrig[0], hasVolatileTail ? replayTailLength : 0, chunkMax);
++            int32_t lastSampledToken = 0;
++
++            auto runSegmentChunked = [&](int32_t segOffset, int32_t segLen, bool sampleAtEnd,
++                                         std::optional<int32_t> lookaheadAfterSeg, bool useFinalDraft,
++                                         int32_t publishEndpointLen) -> bool {
++                for (int32_t pos = 0; pos < segLen;)
++                {
++                    bool const isFirstOfSuffix = (segOffset + pos == 0);
++                    bool const foldThisChunk = isFirstOfSuffix && needsFoldFirst;
++                    int32_t const maxThisChunk = foldThisChunk ? firstChunkCap : chunkMax;
++                    int32_t const chunkLen = std::min(maxThisChunk, segLen - pos);
++                    bool const isLastOfSeg = (pos + chunkLen == segLen);
++                    bool const doSample = isLastOfSeg && sampleAtEnd;
++
++                    context.tokenIds[0].assign(
++                        completeSuffix.begin() + segOffset + pos, completeSuffix.begin() + segOffset + pos + chunkLen);
++                    context.effectivePrefillLengths[0] = chunkLen;
++
++                    if (!runBaseModelPrefill(context, /*managedKVCacheRequest=*/nullptr, /*sampleOutput=*/doSample))
++                    {
++                        return false;
++                    }
++                    if (!doSample)
++                    {
++                        CUDA_CHECK(cudaStreamSynchronize(context.stream));
++                        int32_t const nextTok = !isLastOfSeg
++                            ? completeSuffix[static_cast<size_t>(segOffset + pos + chunkLen)]
++                            : lookaheadAfterSeg.value_or(0);
++                        context.tokenIds[0].push_back(nextTok);
++                    }
++                    else
++                    {
++                        lastSampledToken = context.tokenIds[0].back();
++                    }
++
++                    if (foldThisChunk)
++                    {
++                        int32_t const foldedLen = chunkLen + 1;
++                        auto const& shape = mPipelineIO->baseHiddenStates.getShape();
++                        if (shape.getNumDims() == 3 && shape[1] < foldedLen)
++                        {
++                            ELLM_CHECK(mPipelineIO->baseHiddenStates.reshape({shape[0], foldedLen, shape[2]}),
++                                "Failed to reshape baseHiddenStates for chunked boundary fold");
++                        }
++                        else if (shape.getNumDims() == 2 && shape[0] < foldedLen)
++                        {
++                            ELLM_CHECK(mPipelineIO->baseHiddenStates.reshape({foldedLen, shape[1]}),
++                                "Failed to reshape baseHiddenStates for chunked boundary fold");
++                        }
++                        if (!foldBoundaryHiddenForSlot(0, chunkLen))
++                        {
++                            return false;
++                        }
++                        int32_t const boundaryToken
++                            = context.rawBatchedInputIds[0][static_cast<size_t>(reuseLengths[0] - 1)];
++                        context.tokenIds[0].insert(context.tokenIds[0].begin(), boundaryToken);
++                        context.effectivePrefillLengths[0] = foldedLen;
++                        rewindDraftToBoundary({0});
++                        context.prefillStartLengths[0] = reuseLengths[0] - 1;
++                    }
++                    else
++                    {
++                        context.prefillStartLengths[0] = reuseLengths[0] + segOffset + pos;
++                    }
++
++                    bool const draftOk = (isLastOfSeg && useFinalDraft) ? runFinalDraftPrefill() : runChunkDraftPrefill();
++                    if (!draftOk)
++                    {
++                        return false;
++                    }
++
++                    if (isLastOfSeg && publishEndpointLen > 0)
++                    {
++                        int32_t const boundaryRow = context.effectivePrefillLengths[0] - 1;
++                        if (!managedKVCacheRequest.publishHybridSpecEndpoint(
++                                sequenceIndex(0), publishEndpointLen, mPipelineIO->baseHiddenStates, boundaryRow))
++                        {
++                            return false;
++                        }
++                    }
++
++                    if (foldThisChunk)
++                    {
++                        auto const& shape = mPipelineIO->baseHiddenStates.getShape();
++                        if (shape.getNumDims() == 3 && shape[1] != chunkLen)
++                        {
++                            ELLM_CHECK(mPipelineIO->baseHiddenStates.reshape({shape[0], chunkLen, shape[2]}),
++                                "Failed to restore baseHiddenStates shape after chunked boundary fold");
++                        }
++                        else if (shape.getNumDims() == 2 && shape[0] != chunkLen)
++                        {
++                            ELLM_CHECK(mPipelineIO->baseHiddenStates.reshape({chunkLen, shape[1]}),
++                                "Failed to restore baseHiddenStates shape after chunked boundary fold");
++                        }
++                    }
++
++                    pos += chunkLen;
++                }
++                return true;
++            };
++
++            if (hasVolatileTail)
++            {
++                int32_t const predecessorLength = inputLengths[0] - replayTailLength;
++                int32_t const replayStartTok = completeSuffix[static_cast<size_t>(predChunkLen)];
++                if (!runSegmentChunked(0, predChunkLen, /*sampleAtEnd=*/false, replayStartTok,
++                        /*useFinalDraft=*/false, /*publishEndpointLen=*/predecessorLength))
++                {
++                    return false;
++                }
++                if (!runSegmentChunked(predChunkLen, replayTailLength, /*sampleAtEnd=*/true, std::nullopt,
++                        /*useFinalDraft=*/true, /*publishEndpointLen=*/0))
++                {
++                    return false;
++                }
++            }
++            else
++            {
++                if (!runSegmentChunked(0, suffixLensOrig[0], /*sampleAtEnd=*/true, std::nullopt,
++                        /*useFinalDraft=*/true, /*publishEndpointLen=*/inputLengths[0]))
++                {
++                    return false;
++                }
++            }
++
++            context.tokenIds[0] = completeSuffix;
++            context.tokenIds[0].push_back(lastSampledToken);
++            context.pendingTokens[0] = 1;
++            context.effectivePrefillLengths[0] = suffixLensOrig[0];
++            context.prefillStartLengths[0] = reuseLengths[0];
++            return true;
++        }
++    }
++
+     // Cold sequence with a volatile generation-prompt tail: publish the checkpoint at the STABLE boundary
+     // predecessorLength = inputLength - replayTailLength (two-chunk prefill), not at the full inputLength (ref :2534).
+     if (reuseLengths[0] == 0 && hasVolatileTail)

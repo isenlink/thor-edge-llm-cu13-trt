@@ -14,9 +14,10 @@ cu13 栈）的所有工作都归入本仓，按变体追加，不另开仓；**�
 |---|---|---|---|
 | [`apex-35b-text/`](apex-35b-text/) | APEX Qwen3.8-35B Abliterated（MoE 128 experts）NVFP4+MTP | 文本 decode | TRT 11.5.0（cu13.5）bs2 **95.0 t/s**（当前纪录，距 100 t/s 目标差 5%）；TRT 11.4.1（cu13.2）87.7 t/s |
 | [`qwen38-27b-mm-dflash2/`](qwen38-27b-mm-dflash2/) | RadixArk Qwen3.8-27B NVFP4 + DFlash2 draft | 多模态（图文）DFlash2 投机解码 | Spec ON 25.75 / vanilla 13.95 t/s，配对加速 **1.846x** |
+| [`qwen4-35b-256k-mm-ifb/`](qwen4-35b-256k-mm-ifb/) | RadixArk Qwen4-35B-A3B-NVFP4（HF 开源）| 256K 长上下文 + 多模态 + In-Flight Batching（Edge-LLM v0.12.0，TRT 11.5.0）| 250K 捞针 PASS；128K 续聊缓存 **75.7x**；bs=2 并发聚合 **76.8 t/s** |
 
-两个变体共用同一套 cu13 栈（CUDA 13.2/13.5 兼容层 + TRT 11.4.1/11.5.0 + Edge-LLM 0.11
-重建插件），差异在模型、TRT 版本与评测形态。
+三个变体共用同一套 cu13 栈（CUDA 13.2/13.5 兼容层 + TRT 11.4.1/11.5.0 + Edge-LLM
+0.11/0.12 重建插件），差异在模型、Edge-LLM 版本、TRT 版本与评测形态。
 
 ## 为什么是 TRT 11.4.1+
 
