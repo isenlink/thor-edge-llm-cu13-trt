@@ -1,0 +1,218 @@
+--- <build-host>/Thor-256k-chunked-20261207/backups/inputLimits.h.orig	2026-12-07 13:07:36.690089073 +0800
++++ <build-host>/thor-driveos/trt-edge-llm-v0120/repo.git/cpp/common/inputLimits.h	2026-12-07 13:18:19.326656294 +0800
+@@ -81,8 +81,8 @@
+ 
+ // Input validation limits for tokenization.
+ // Raw text before tokenization. Each token is approx 4 bytes on average, so 1MB text -> ~256K tokens.
+-constexpr size_t kMaxInputTextSizeBytes = 1024 * 1024;  // 1MB limit for input text before tokenization
+-constexpr size_t kMaxTokenPieceSizeBytes = 1024 * 1024; // 1MB limit for token encoder piece size
++constexpr size_t kMaxInputTextSizeBytes = 16 * 1024 * 1024;  // 1MB limit for input text before tokenization
++constexpr size_t kMaxTokenPieceSizeBytes = 16 * 1024 * 1024; // 1MB limit for token encoder piece size
+ 
+ } // namespace tokenizer
+ 
+--- <build-host>/Thor-256k-chunked-20261207/backups/preTokenizer.h.orig	2026-12-07 13:18:19.276327099 +0800
++++ <build-host>/thor-driveos/trt-edge-llm-v0120/repo.git/cpp/tokenizer/preTokenizer.h	2026-12-07 13:18:19.326209430 +0800
+@@ -31,7 +31,7 @@
+ using Rank = std::int32_t;
+ 
+ // Size limit for tokenizer text processing (1MB)
+-constexpr size_t MAX_TEXT_SIZE_BYTES = 1024 * 1024;
++constexpr size_t MAX_TEXT_SIZE_BYTES = 16 * 1024 * 1024;
+ 
+ /**
+  * @brief Base class for pretokenizer steps
+--- <build-host>/Thor-256k-chunked-20261207/backups/mtpDecoder.h.orig	2026-12-07 13:07:36.704412624 +0800
++++ <build-host>/thor-driveos/trt-edge-llm-v0120/repo.git/cpp/runtime/decoding/mtpDecoder.h	2026-12-07 13:08:17.414646653 +0800
+@@ -121,6 +121,8 @@
+     //! Target hidden states of each row's last accepted span, [maxBatch * maxAcceptDepth, baseOutputHiddenDim]; a
+     //! seated prefill overwrites the pipeline's baseHiddenStates between decode steps.
+     Tensor mAcceptedHiddenStates;
++    Tensor mDraftImageBaseOffsets;
++    Tensor mHostDraftImageBaseOffsets;
+     //! Every row's draft has consumed its prompt, so its next draft input is its last accepted span.
+     bool mDraftPrimed{false};
+ 
+--- <build-host>/Thor-256k-chunked-20261207/backups/mtpDecoder.cpp.orig	2026-12-07 13:07:36.711322881 +0800
++++ <build-host>/thor-driveos/trt-edge-llm-v0120/repo.git/cpp/runtime/decoding/mtpDecoder.cpp	2026-12-07 13:08:17.416541452 +0800
+@@ -136,6 +136,10 @@
+     mAcceptedHiddenStates
+         = Tensor({maxRuntimeBatchSize * effectiveMaxAcceptDepth, mRuntime.deployment.specConfig->baseOutputHiddenDim},
+             DeviceType::kGPU, trt_edgellm::DataType::kHALF, "SpecDecode::acceptedHidden");
++    mDraftImageBaseOffsets = Tensor(
++        {maxRuntimeBatchSize}, DeviceType::kGPU, trt_edgellm::DataType::kINT32, "SpecDecode::draftImageBaseOffsets");
++    mHostDraftImageBaseOffsets = Tensor(
++        {maxRuntimeBatchSize}, DeviceType::kCPU, trt_edgellm::DataType::kINT32, "SpecDecode::hostDraftImageBaseOffsets");
+ 
+     if (mUseTree)
+     {
+@@ -419,8 +423,47 @@
+     // Unified embedding lookup (text, or vision by inserting image embeddings at the image
+     // placeholder positions). Reuses the shared EmbeddingPreprocessor, which generates the
+     // multimodal indices on-device and shares this decoder's embedding table.
+-    mRuntime.preprocess.embeddingPreprocessor.embed(
+-        mRuntime.preprocess.idsInput, context.visualEmbeddings, std::nullopt, mRuntime.base.pipelineIO, context.stream);
++    int32_t const* draftImageBaseOffsets = nullptr;
++    if (context.visualEmbeddings.has_value()
++        && mRuntime.deployment.base.imageTokenId >= 0
++        && !context.rawBatchedInputIds.empty())
++    {
++        bool anyPrefixOffset = false;
++        int32_t* hostOffsets = mHostDraftImageBaseOffsets.dataPointer<int32_t>();
++        int32_t const imgTok = mRuntime.deployment.base.imageTokenId;
++        for (int32_t i = 0; i < activeBatchSize; ++i)
++        {
++            int32_t prefixImg = 0;
++            if (static_cast<size_t>(i) < context.rawBatchedInputIds.size())
++            {
++                auto const& fullSeq = context.rawBatchedInputIds[static_cast<size_t>(i)];
++                int32_t const draftStart = std::min<int32_t>(
++                    context.prefillStartLengths[static_cast<size_t>(i)] + 1, static_cast<int32_t>(fullSeq.size()));
++                for (int32_t p = 0; p < draftStart; ++p)
++                {
++                    if (fullSeq[static_cast<size_t>(p)] == imgTok)
++                    {
++                        ++prefixImg;
++                    }
++                }
++            }
++            hostOffsets[i] = prefixImg;
++            if (prefixImg > 0)
++            {
++                anyPrefixOffset = true;
++            }
++        }
++        if (anyPrefixOffset)
++        {
++            check::check(mDraftImageBaseOffsets.reshape({activeBatchSize}), "Tensor reshape failed");
++            CUDA_CHECK(cudaMemcpyAsync(mDraftImageBaseOffsets.rawPointer(), hostOffsets,
++                static_cast<size_t>(activeBatchSize) * sizeof(int32_t), cudaMemcpyHostToDevice, context.stream));
++            mRuntime.base.pipelineIO.recordStepHostUploads(context.stream);
++            draftImageBaseOffsets = mDraftImageBaseOffsets.dataPointer<int32_t>();
++        }
++    }
++    mRuntime.preprocess.embeddingPreprocessor.embed(mRuntime.preprocess.idsInput, context.visualEmbeddings,
++        std::nullopt, mRuntime.base.pipelineIO, context.stream, std::nullopt, draftImageBaseOffsets);
+ 
+     int32_t* ctxLenData = mRuntime.base.pipelineIO.hostContextLengths.dataPointer<int32_t>();
+     for (int32_t i = 0; i < activeBatchSize; ++i)
+--- <build-host>/Thor-256k-chunked-20261207/backups/llmRankRuntime.cpp.orig	2026-12-07 13:07:36.697135869 +0800
++++ <build-host>/thor-driveos/trt-edge-llm-v0120/repo.git/cpp/runtime/llmRankRuntime.cpp	2026-12-07 13:08:17.420465341 +0800
+@@ -3493,7 +3493,73 @@
+     }
+     else
+     {
+-        prefillStatus = runBaseModelPrefill(context, managedRequest);
++        int32_t const chunkMax = (enableSpecDecode && mDeployment.draft.has_value())
++            ? std::min(mDeployment.base.maxSupportedInputLength, mDeployment.draft->maxSupportedInputLength)
++            : mDeployment.base.maxSupportedInputLength;
++        if (activeBatchSize == 1 && context.effectivePrefillLengths[0] > chunkMax)
++        {
++            std::vector<int32_t> const fullPrompt = context.tokenIds[0];
++            int32_t const totalLen = static_cast<int32_t>(fullPrompt.size());
++            int32_t const baseStart = context.committedLengths[0];
++            LOG_INFO("Running chunked prefill: totalLen=%d chunkMax=%d spec=%d", totalLen, chunkMax,
++                static_cast<int32_t>(enableSpecDecode));
++            prefillStatus = true;
++            for (int32_t offset = 0; offset < totalLen; offset += chunkMax)
++            {
++                int32_t const end = std::min(offset + chunkMax, totalLen);
++                int32_t const chunkLen = end - offset;
++                bool const isLastChunk = (end == totalLen);
++
++                context.tokenIds[0].assign(fullPrompt.begin() + offset, fullPrompt.begin() + end);
++                context.effectivePrefillLengths[0] = chunkLen;
++
++                if (!runBaseModelPrefill(
++                        context, isLastChunk ? managedRequest : nullptr, /*sampleOutput=*/isLastChunk))
++                {
++                    prefillStatus = false;
++                    break;
++                }
++
++                if (!isLastChunk)
++                {
++                    if (enableSpecDecode)
++                    {
++                        CUDA_CHECK(cudaStreamSynchronize(context.stream));
++                        context.tokenIds[0].assign(fullPrompt.begin() + offset, fullPrompt.begin() + end + 1);
++                        context.effectivePrefillLengths[0] = chunkLen;
++                        if (!decodingStrategy.prefillSeatedChunk(context))
++                        {
++                            prefillStatus = false;
++                            break;
++                        }
++                    }
++                }
++                else
++                {
++                    int32_t const sampledToken = context.tokenIds[0].back();
++                    if (enableSpecDecode)
++                    {
++                        bool const origHybridReuse = context.hybridSpecEndpointReuse;
++                        context.hybridSpecEndpointReuse = true;
++                        if (!decodingStrategy.initializeForGeneration(context))
++                        {
++                            context.hybridSpecEndpointReuse = origHybridReuse;
++                            prefillStatus = false;
++                            break;
++                        }
++                        context.hybridSpecEndpointReuse = origHybridReuse;
++                    }
++                    context.tokenIds[0] = fullPrompt;
++                    context.tokenIds[0].push_back(sampledToken);
++                    context.effectivePrefillLengths[0] = totalLen;
++                    context.prefillStartLengths[0] = baseStart;
++                }
++            }
++        }
++        else
++        {
++            prefillStatus = runBaseModelPrefill(context, managedRequest);
++        }
+     }
+     if (!prefillStatus)
+     {
+@@ -4891,14 +4957,17 @@
+         check::check(mHostMultimodalIndices.reshape({activeBatchSize, inputIdsLength}), "Tensor reshape failed");
+         int32_t* hostIndices = mHostMultimodalIndices.dataPointer<int32_t>();
+ 
+-        if (managedKVCacheRequest != nullptr && managedKVCacheRequest->hasContextReuse())
++        bool const hasPrefixOffset = (managedKVCacheRequest != nullptr && managedKVCacheRequest->hasContextReuse())
++            || std::any_of(batch.pastLengths.begin(), batch.pastLengths.end(), [](int32_t p) { return p > 0; });
++        if (hasPrefixOffset)
+         {
+             int32_t cumulativeImageTokens = 0;
+             int32_t cumulativeAudioTokens = 0;
+             for (int32_t i = 0; i < activeBatchSize; ++i)
+             {
+                 auto const& fullSeq = context.rawBatchedInputIds[i];
+-                int32_t const prefixLen = static_cast<int32_t>(fullSeq.size()) - context.effectivePrefillLengths[i];
++                int32_t const prefixLen = std::min<int32_t>(
++                    batch.pastLengths[static_cast<size_t>(i)], static_cast<int32_t>(fullSeq.size()));
+                 int32_t prefixImageCount = 0;
+                 int32_t prefixAudioCount = 0;
+                 for (int32_t p = 0; p < prefixLen; ++p)
+@@ -5472,15 +5541,16 @@
+ 
+     int32_t const maxInputLength
+         = *std::max_element(context.effectivePrefillLengths.begin(), context.effectivePrefillLengths.end());
+-    if (maxInputLength > mDeployment.base.maxSupportedInputLength)
++    int32_t const allowedInputLimit = (activeBatchSize == 1)
++        ? mDeployment.base.maxKVCacheCapacity
++        : mDeployment.base.maxSupportedInputLength;
++    if (maxInputLength > allowedInputLimit)
+     {
+         LOG_ERROR(
+-            "Prefill length after context reuse (%d) exceeds engine max input length (%d). "
+-            "Rebuild the engine with a larger --max-input-len.",
+-            maxInputLength, mDeployment.base.maxSupportedInputLength);
++            "Prefill length after context reuse (%d) exceeds engine input/KV limit (%d).",
++            maxInputLength, allowedInputLimit);
+         throw std::runtime_error("EDGELLM_INPUT_TOO_LONG: prefill length " + std::to_string(maxInputLength)
+-            + " exceeds engine max_input_len " + std::to_string(mDeployment.base.maxSupportedInputLength)
+-            + " (rebuild engine with a larger --max-input-len)");
++            + " exceeds limit " + std::to_string(allowedInputLimit));
+     }
+ 
+     if (contextCachePrefillStarts == nullptr)

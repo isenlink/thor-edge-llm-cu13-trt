@@ -19,6 +19,7 @@ memory). All dates in the records below are test dates.
 | 256K chunked prefill (bs=1, `context-cache-chunked-v0120.patch`) | 131K needle `KEY-131072-OK` (125,636 prompt tok, 107.6 s); 250K needle `KEY-250000-OK` (239,609 tok, 304.7 s) |
 | Context cache replay (128K multi-turn) | Turn 1 cold prefill 107.6 s -> Turn 2 **1.42 s** (`reused_tokens=125652/125690`, **75.7x**) |
 | v4 + SSE streaming | TTFT 0.139 s, 41.03 tok/s decode (512 tok) |
+| v4 reasoning separation (`http_server_thor03_v4.cpp`) | `reasoning_content`/`content` split (non-stream & SSE), `reasoning_effort` normalization (no 500 on `medium`), `GET /health`; decode 46.1–50.3 tok/s (512 tok) |
 | v5 IFB `bs=2` (2 x 512 tok concurrent) | aggregate **76.8 tok/s** (~38.4–38.5 tok/s per slot), no deadlock |
 | v5 IFB SSE (2 x 128 tok) | TTFT 0.16 / 0.31 s, 36.7 / 38.4 tok/s |
 | Multimodal | 128x128 color PNG recognized in ~0.21–0.24 s; 32K cross-chunk image `GREEN-CHUNK-77` hit |
@@ -30,7 +31,9 @@ Deploy records (in `docs/`, in Chinese, chronological):
 alternatives: SGLang+CuteDSL 12.8–13.1 tok/s with swap, llama.cpp no
 Qwen4 vision tower, vLLM 0.34 not staged) -> `DEPLOY-RECORD-V4-20261207.md`
 (prefix/context cache + SSE) -> `DEPLOY-RECORD-V5-IFB-BS2-20261207.md`
-(IFB `bs=2`).
+(IFB `bs=2`) -> `DEPLOY-RECORD-THOR03-V4-20261208.md` (v4 reasoning_content
+separation + `reasoning_effort` normalization + `/health`, second-node
+protocol fix on the same v0.12.0 line).
 
 ## What is patched (source deltas vs upstream Edge-LLM v0.12.0)
 
@@ -49,12 +52,18 @@ Three patches in `patches/` plus the matching modified sources in
    volatile-tail boundary folding (`chunkMax - 1`) and clean long-suffix
    handling.
 
-`src/http_server.cpp` / `http_server_v5_ifb.cpp` are the two HTTP front
-ends: `v4` = single-thread engine loop + context cache + SSE;
-`v5_ifb` = `rt::scheduler::RequestEngine` in-flight batching
+`src/http_server.cpp` / `http_server_v5_ifb.cpp` / `http_server_thor03_v4.cpp`
+are the three HTTP front ends: `v4` = single-thread engine loop + context
+cache + SSE; `v5_ifb` = `rt::scheduler::RequestEngine` in-flight batching
 (`maxPendingRequests=64`, `ifb_mode=prefillFirst`), 8 HTTP worker
 threads, per-connection SSE cancel, `/health` exposing
-`in_flight_batching/max_batch_size/ifb_mode/resident/queued`.
+`in_flight_batching/max_batch_size/ifb_mode/resident/queued`;
+`http_server_thor03_v4.cpp` = the v0.12.0 `v4` protocol-fix front end with
+Token-ID-level `reasoning_content`/`content` separation (non-stream + SSE),
+`reasoning_effort` normalization (`medium`->`high`, `none`/`disabled`/`off`
+-> `off`, no Qwen4 Jinja 500), `max_completion_tokens`/`stop`/`top_p`/`top_k`/
+`seed` support, and `GET /health` returning `reasoning_separation`/`streaming`
+flags. See `docs/DEPLOY-RECORD-THOR03-V4-20261208.md`.
 
 ## Required external artifacts (not redistributed)
 
@@ -72,28 +81,29 @@ the `cudaMalloc` OOM failure mode at 42 GiB).
 
 ## Layout
 
-- `bin/` — AArch64 HTTP server binaries (`v4`, `v5_ifb`, `v5_ifb_step1`)
-  + `SHA256SUMS.txt`.
+- `bin/` — AArch64 HTTP server binaries (`v4`, `thor03_v4`, `v5_ifb`,
+  `v5_ifb_step1`) + `SHA256SUMS.txt`.
 - `docs/` — sanitized deploy/acceptance records (Chinese) + run
   directory README.
-- `patches/` — the three source patches above.
+- `patches/` — the source patches above.
 - `runtime-modified/` — modified Edge-LLM sources corresponding to the
   patches.
 - `scripts/` — engine build variants (bs4/i2048/kv4096/draft-only),
-  start script, benchmark + acceptance scripts.
+  start scripts, benchmark + acceptance + chunked-prefill probe scripts.
 - `src/` — HTTP front-end sources + build scripts.
 - `backups/` — pristine upstream sources (`.orig`) kept as diff bases.
 
 ## SHA-chain note (published binaries vs build records)
 
-The three `bin/` binaries are byte-for-byte the production builds except
-except that embedded build-tree absolute path
+The four `bin/` binaries are byte-for-byte the production builds except
+that embedded build-tree absolute path
 strings (nvcc command line and debug info referencing the original
 build directory) were replaced with
 same-length neutral strings before publication.
 each binary's published SHA256 is in `bin/SHA256SUMS.txt`; the original
 build-record SHAs quoted in `docs/` differ only by this replacement
 (original `v4` = `929eedc27a933b7cc64b694759f9b08aa892c597fa9cbbf2328fee2a751d361d`,
+original `thor03_v4` = `3b4fbbffb322163ae982f0208b20690fafb482f337e49f01e8a525cd8078f0a7`,
 original `v5_ifb` = `7814313c5f09fbfd20fea981540db3fa680e5f12a30747288628bc447e57d40e`).
 The 56 MB `libedgellmCore.a.pre-v4` backup is intentionally excluded —
 rebuild it from upstream source + patches.
