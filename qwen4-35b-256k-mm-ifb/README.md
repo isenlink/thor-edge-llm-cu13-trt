@@ -90,9 +90,9 @@ the `cudaMalloc` OOM failure mode at 42 GiB).
 - `runtime-modified/` — modified Edge-LLM sources corresponding to the
   patches.
 - `scripts/` — engine build variants (bs4/i2048/kv4096/draft-only),
-  start scripts (`start-cpp-server.sh` / `start-cpp-server-thor03.sh` /
-  `start-cpp-server-ifb.sh`), benchmark + acceptance + chunked-prefill
-  probe scripts (`bench.py`, `probe_chunked.py`).
+  start scripts (`start-cpp-server.sh` = IFB bs=4,
+  `start-cpp-server-thor03.sh` = v4 bs=1), benchmark + acceptance +
+  chunked-prefill probe scripts (`bench.py`, `probe_chunked.py`).
 - `src/` — HTTP front-end sources + build scripts.
 - `backups/` — pristine upstream sources (`.orig`) kept as diff bases.
 
@@ -108,8 +108,8 @@ build-record SHAs quoted in `docs/` differ only by this replacement
 (original `v4` = `929eedc27a933b7cc64b694759f9b08aa892c597fa9cbbf2328fee2a751d361d`,
 original `thor03_v4` = `3b4fbbffb322163ae982f0208b20690fafb482f337e49f01e8a525cd8078f0a7`,
 original `v5_ifb` = `7814313c5f09fbfd20fea981540db3fa680e5f12a30747288628bc447e57d40e`).
-The 56 MB `libedgellmCore.a.pre-v4` backup is intentionally excluded —
-rebuild it from upstream source + patches.
+The 56 MB `libedgellmCore.a.pre-v4` backup is included in `backups/` as a
+diff base for the pre-`v4` `llmRankRuntime` / `libedgellmCore` state.
 
 ## Environment
 
