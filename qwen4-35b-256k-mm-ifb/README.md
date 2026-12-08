@@ -85,7 +85,10 @@ the `cudaMalloc` OOM failure mode at 42 GiB).
   `v5_ifb_step1`) + `SHA256SUMS.txt`.
 - `docs/` — sanitized deploy/acceptance records (Chinese) + run
   directory README (`README-BS1-CHUNKED.md`: the `bs=1` 16K chunked-prefill
-  256K run-directory baseline, v3-era snapshot kept for reference).
+  256K run-directory baseline, v3-era snapshot kept for reference) +
+  [`OPERATIONS-CHEATSHEET.md`](docs/OPERATIONS-CHEATSHEET.md) (one-page
+  ops/pitfalls cheat-sheet: safe restart, long-input timeouts, hugepages,
+  reboot taboos, batching limits, rollback, cross-compile discipline).
 - `patches/` — the source patches above.
 - `runtime-modified/` — modified Edge-LLM sources corresponding to the
   patches.
