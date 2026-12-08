@@ -84,12 +84,15 @@ the `cudaMalloc` OOM failure mode at 42 GiB).
 - `bin/` — AArch64 HTTP server binaries (`v4`, `thor03_v4`, `v5_ifb`,
   `v5_ifb_step1`) + `SHA256SUMS.txt`.
 - `docs/` — sanitized deploy/acceptance records (Chinese) + run
-  directory README.
+  directory README (`README-BS1-CHUNKED.md`: the `bs=1` 16K chunked-prefill
+  256K run-directory baseline, v3-era snapshot kept for reference).
 - `patches/` — the source patches above.
 - `runtime-modified/` — modified Edge-LLM sources corresponding to the
   patches.
 - `scripts/` — engine build variants (bs4/i2048/kv4096/draft-only),
-  start scripts, benchmark + acceptance + chunked-prefill probe scripts.
+  start scripts (`start-cpp-server.sh` / `start-cpp-server-thor03.sh` /
+  `start-cpp-server-ifb.sh`), benchmark + acceptance + chunked-prefill
+  probe scripts (`bench.py`, `probe_chunked.py`).
 - `src/` — HTTP front-end sources + build scripts.
 - `backups/` — pristine upstream sources (`.orig`) kept as diff bases.
 
