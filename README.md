@@ -1,9 +1,13 @@
 # Thor Edge-LLM — TensorRT cu13 栈
 
-NVIDIA DRIVE Thor（sm_110）上 **TensorRT Edge-LLM + cu13 兼容层** 的部署与评测项目。
-本仓按**模型/评测变体**分目录，同一路线（Edge-LLM on Thor）+ 同一框架（Edge-LLM 0.11 +
+NVIDIA DRIVE Thor（sm_110 / sm_110a）上 **TensorRT Edge-LLM + cu13 兼容层** 的部署与评测项目。
+本仓按**模型/评测变体**分目录，同一路线（Edge-LLM on Thor）+ 同一框架（Edge-LLM 0.11/0.12 +
 cu13 栈）的所有工作都归入本仓，按变体追加，不另开仓；**同一变体的不同 TRT 版本放在
 变体目录下的版本子目录**（如 `apex-35b-text/trt-11.4.1/`、`apex-35b-text/trt-11.5.0/`）。
+
+当前三条线：APEX Qwen3.8-35B 文本 decode、Qwen3.8-27B 多模态 DFlash2、以及
+**Qwen4-35B-A3B 256K 长上下文 + 多模态 + In-Flight Batching**（`qwen4-35b-256k-mm-ifb/`，
+Edge-LLM v0.12.0 + TRT 11.5.0，含完整运维经验文档 `OPERATIONS-CHEATSHEET.md`）。
 
 > 对外口径：测试在空闲的 Thor 主机上进行，本仓及所有子目录**不带具体主机号**
 > （Thor01/03/05 等），统一写 **Thor**。
@@ -14,7 +18,7 @@ cu13 栈）的所有工作都归入本仓，按变体追加，不另开仓；**�
 |---|---|---|---|
 | [`apex-35b-text/`](apex-35b-text/) | APEX Qwen3.8-35B Abliterated（MoE 128 experts）NVFP4+MTP | 文本 decode | TRT 11.5.0（cu13.5）bs2 **95.0 t/s**（当前纪录，距 100 t/s 目标差 5%）；TRT 11.4.1（cu13.2）87.7 t/s |
 | [`qwen38-27b-mm-dflash2/`](qwen38-27b-mm-dflash2/) | RadixArk Qwen3.8-27B NVFP4 + DFlash2 draft | 多模态（图文）DFlash2 投机解码 | Spec ON 25.75 / vanilla 13.95 t/s，配对加速 **1.846x** |
-| [`qwen4-35b-256k-mm-ifb/`](qwen4-35b-256k-mm-ifb/) | RadixArk Qwen4-35B-A3B-NVFP4（HF 开源）| 256K 长上下文 + 多模态 + In-Flight Batching（Edge-LLM v0.12.0，TRT 11.5.0）| 250K 捞针 PASS；128K 续聊缓存 **75.7x**；bs=2 并发聚合 **76.8 t/s** |
+| [`qwen4-35b-256k-mm-ifb/`](qwen4-35b-256k-mm-ifb/) | RadixArk Qwen4-35B-A3B-NVFP4（HF 开源）| 256K 长上下文 + 多模态 + In-Flight Batching（Edge-LLM v0.12.0，TRT 11.5.0）| 250K 捞针 PASS；128K 续聊缓存 **75.7x**；bs=2 并发聚合 **76.8 t/s**；运维经验见 [`docs/OPERATIONS-CHEATSHEET.md`](qwen4-35b-256k-mm-ifb/docs/OPERATIONS-CHEATSHEET.md) |
 
 三个变体共用同一套 cu13 栈（CUDA 13.2/13.5 兼容层 + TRT 11.4.1/11.5.0 + Edge-LLM
 0.11/0.12 重建插件），差异在模型、Edge-LLM 版本、TRT 版本与评测形态。
@@ -27,7 +31,7 @@ cu13 栈）的所有工作都归入本仓，按变体追加，不另开仓；**�
 - 27B 单流 plan（TRT 10.13）不受影响；35B MoE 与多模态路径触发 multi-stream 才暴露。
 - **TRT 11.5.0（CUDA 13.5）为当前推荐版本**：apex-35b-text 上 decode 87.7 → 95.0 t/s（+8.3%）。
 
-## 发布边界（两变体通用）
+## 发布边界（各变体通用）
 
 - **不发布**：NVIDIA 专有件（TensorRT 运行时、CUDA userland/compat、cuBLAS）、
   模型权重、tokenizer、ONNX、LLM/DFlash2 引擎。各变体 README 给出官方获取链接 + 校验和。
