@@ -4,7 +4,7 @@ This release packages the non-weight artifacts needed to reproduce the
 `Qwen4-35B-A3B-NVFP4` 256K-context multimodal serving line on Thor
 (`sm_110a`), built on TensorRT-Edge-LLM v0.12.0 + TensorRT 11.5.0.63 +
 CUDA 13 runtime. It is the third variant in this repository, alongside
-`apex-35b-text/` (APEX text line) and `qwen38-27b-mm-dflash2/`
+`apex-qwen38-35b-text/` (APEX text line) and `qwen38-27b-mm-dflash2/`
 (Qwen3.8-27B multimodal line). Same cu13 stack family, different model
 and feature set: 256K context, chunked prefill, context cache, native
 multimodal (ViT visual engine), MTP drafting, and In-Flight Batching.
