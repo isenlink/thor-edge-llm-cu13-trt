@@ -1,0 +1,16 @@
+{
+  "stack_id": "13.2-runtime-legacy",
+  "status": "legacy",
+  "purpose": "仅用于历史 A/B 对照，不作新项目依赖",
+  "target": {"os": "linux", "arch": "aarch64", "sm": "110"},
+  "components": {
+    "cuda_cudart": "13.2.x",
+    "libcublas": "13.11.0.7",
+    "libcublasLt": "13.4.48",
+    "note": "归档包内部版本不齐，保留原貌"
+  },
+  "source": {"apt_repo": null, "note": "来自目标板运行时归档 cu132-runtime.tar，无公开坐标"},
+  "debs": [],
+  "install": {"runtime_dir": "runtime/aarch64"},
+  "known_issues": ["内部版本不齐（cublas 13.11 / cublasLt 13.4），勿作新项目基线"]
+}

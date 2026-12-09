@@ -1,0 +1,23 @@
+# ---- 二进制大件（由 scripts/fetch_stack.py 从官方源获取，不入库）----
+*.so
+*.so.*
+*.a
+*.deb
+*.whl
+*.tar
+*.tar.gz
+*.tar.zst
+.cache/
+hoststub/
+
+# 例外：允许入库的目标文件类型
+!versions/*/include/*.h
+!**/*.json
+!**/*.md
+!**/*.sh
+!**/*.py
+
+# ---- 系统噪音 ----
+__pycache__/
+*.pyc
+.DS_Store
