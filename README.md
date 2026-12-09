@@ -30,7 +30,7 @@ Edge-LLM v0.12.0 + TRT 11.5.0，含完整运维经验文档 `OPERATIONS-CHEATSHE
 
 ## 本地部署现役状态（2026-12-09）
 
-本地 Thor 板群已**全面升级到 Qwen4-35B-A3B**：多台 Thor 主机（sm_110a）以
+本地 Thor 主机已**全面升级到 Qwen4-35B-A3B**：多台 Thor 主机（sm_110a）以
 `pico-qwen4 v0.5.0`（CUDA 13.5 栈 + DFlash2 投机，4×262K 上下文）在 8080 端口
 提供 `qwen4-35b` 服务，`/health` 验收 `{"status":"ok","model":"qwen4-35b"}`。
 Qwen4-35B-A3B 256K 多模态线（`qwen4-35b-256k-mm-ifb/`）为当前主力部署形态。
@@ -39,7 +39,7 @@ Qwen3.8 系列（APEX Qwen3.8-35B 文本、Qwen3.8-27B 多模态 DFlash2）作�
 保留**——其测速数据、cu13 兼容层阻塞证据链、TRT 版本对照仍有文档价值，但不再是
 本地现役部署模型。新增部署一律基于 Qwen4-35B-A3B + cu13.5 栈。
 
-> 对外口径：本仓不带具体主机号，本地 Thor 板群统一称 **Thor 主机**。
+> 对外口径：本仓不带具体主机号，本地 Thor 主机统一称 **Thor 主机**。
 
 ## 推荐 TRT 11.5（最低可行 TRT 11.4.1）
 
