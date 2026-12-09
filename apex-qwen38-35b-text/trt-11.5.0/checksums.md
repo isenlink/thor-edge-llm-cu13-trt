@@ -17,6 +17,11 @@ c096b0d73dee4fbc11efdf788a74b17144d245444496ae8270f2497371ad1d02  libnvinfer_plu
 ef82e1d2d798f9a0ca4c46059383ef7a7d0e9ba73bb2057b03994b04a2a7ca36  libnvonnxparser.so.11.5.0
 
 ### CUDA 13.5 兼容层（compat_orin + SBSA runtime 库）
+
+与仓库根 [`cuda13-stack/versions/13.5.37-13.10.0.20/`](../../../cuda13-stack/versions/13.5.37-13.10.0.20/)
+入库栈逐件同源（三 .so 的 sha256 与其 MANIFEST.sha256 一致；官方 .deb 包坐标与
+sha256 见该目录 STACK.json，可用 `cuda13-stack/scripts/fetch_stack.py` 自取校验）。
+
 9050e4f487c91acf373b63b72128467115d2d6552ab935d36a3d154ac9443288  libcudart.so.13.5.37
 67e2805e90d4d705db39ffa4d2996b29955c2346e86540813688c1a70a0f2fff  libcublas.so.13.10.0.20
 bc15865aaf76da36068bc0dce529c00c4c6ed807934ec2974e8c6dc7b99b0055  libcublasLt.so.13.10.0.20

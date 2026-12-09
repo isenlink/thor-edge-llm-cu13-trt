@@ -22,6 +22,9 @@ PDL 对照（11.5.0）：默认开 95.0 vs `EDGELLM_ENABLE_PDL=0` 93.2，PDL 贡
 
 - **TRT 11.5.0.63**（SBSA aarch64，CUDA 13.5）：6 个 .so + `libnvinfer_builder_resource_sm110.so.11.5.0`
 - **CUDA 13.5 库栈**：compat_orin + libcudart 13.5.37 + libcublas 13.10.0.20（SBSA deb，LD_PRELOAD 三库）
+  ——与仓库根 [`cuda13-stack/`](../../cuda13-stack/) 入库的栈逐件同源（三库 sha256 见
+  `cuda13-stack/versions/13.5.37-13.10.0.20/MANIFEST.sha256`，与本目录 `checksums.md` 一致）；
+  官方包坐标与获取脚本见 [`cuda13-stack/versions/13.5.37-13.10.0.20/STACK.json`](../../cuda13-stack/versions/13.5.37-13.10.0.20/STACK.json)
 - 引擎参数与 11.4.1 完全一致：bs2 / maxInputLen=8192 / maxKVCacheCapacity=262144 / maxVerifyTreeSize=4
 - 插件 v7 交叉编译产物（TRT 11.5.0 编译），接口不变
 
