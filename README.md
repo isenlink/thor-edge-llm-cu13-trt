@@ -5,13 +5,12 @@ NVIDIA DRIVE Thor（sm_110 / sm_110a）上 **TensorRT Edge-LLM + cu13 兼容层*
 cu13 栈）的所有工作都归入本仓，按变体追加，不另开仓；**同一变体的不同 TRT 版本放在
 变体目录下的版本子目录**（如 `apex-qwen38-35b-text/trt-11.4.1/`、`apex-qwen38-35b-text/trt-11.5.0/`）。
 
-当前三条评测线：APEX Qwen3.8-35B 文本 decode、Qwen3.8-27B 多模态 DFlash2、以及
+当前三条评测线：
+APEX Qwen3.8-35B 文本 decode、Qwen3.8-27B 多模态 DFlash2、以及
 **Qwen4-35B-A3B 256K 长上下文 + 多模态 + In-Flight Batching**（`qwen4-35b-256k-mm-ifb/`，
 Edge-LLM v0.12.0 + TRT 11.5.0，含完整运维经验文档 `OPERATIONS-CHEATSHEET.md`）；
 另有共用底座 `cuda13-stack/`（CUDA 13.5 栈，2026-12-09 入库，见下）。
 
-> 对外口径：测试在空闲的 Thor 主机上进行，本仓及所有子目录**不带具体主机号**
-> （Thor01/03/05 等），统一写 **Thor**。
 
 ## 变体目录
 
@@ -28,10 +27,8 @@ Edge-LLM v0.12.0 + TRT 11.5.0，含完整运维经验文档 `OPERATIONS-CHEATSHE
 
 ## 本地部署现役状态（2026-12-10）
 
-本地 Thor 主机已**全面升级到 Qwen4-35B-A3B**：多台 Thor 主机（sm_110a）以
-`pico-qwen4 v0.6.0`（**CU13.5U1 全栈** + DFlash2 投机 + 引擎内置 27L BF16 ViT，
-4×262K 上下文）在 8080 端口提供 `qwen4-35b` 服务，`/health` 验收
-`{"status":"ok","model":"qwen4-35b"}`。**v0.6.0 起 pico 线不再依赖 TensorRT**
+本地Thor主机已**全面升级到 Qwen4-35B-A3B**：多台 Thor 主机（sm_110a）以`pico-qwen4 v0.6.0`（**CU13.5U1 全栈** + DFlash2 投机 + 引擎内置 27L BF16 ViT，4×262K 上下文）在 8080 端口提供 `qwen4-35b` 服务，`/health` 验收`{"status":"ok","model":"qwen4-35b"}`。
+**v0.6.0 起 pico 线不再依赖 TensorRT**
 （现役二进制 ldd 零 nvinfer；TRT 11.4.1/11.5.0 仅存于本仓 Edge-LLM 评测线）。
 Qwen4-35B-A3B 256K 多模态线（`qwen4-35b-256k-mm-ifb/`）为当前主力部署形态。
 
@@ -52,25 +49,15 @@ Qwen4-35B-A3B 256K 多模态线（`qwen4-35b-256k-mm-ifb/`）为当前主力部�
 | 纯引擎长文 Prefill 24K / 128K / 256K | 8,218 / 7,969 / 7,685 tok/s | **9,307 / 8,935 / 8,521 tok/s** | +13.3% / +12.1% / +10.9% |
 | 145K 全冷启动（`/flush_cache` 强制 cached=0） | — | **8,187.6 tok/s**（捞针命中） | — |
 
-**离线正确性自检**（`env -i` 零环境变量）：`--test-kernels` **63/63 PASS**、
-`--test-prefix-cache` **7/7 PASS**（bit-exact）、`--test-parity` **11/11 PASS**
-（100% bit-exact，DFlash2 ON 122.3 vs OFF 71.6 tok/s）、`--test-batch4` **4/4 PASS**。
+**离线正确性自检**（`env -i` 零环境变量）：
+`--test-kernels` **63/63 PASS**、`--test-prefix-cache` **7/7 PASS**（bit-exact）、`--test-parity` **11/11 PASS**（100% bit-exact，DFlash2 ON 122.3 vs OFF 71.6 tok/s）、`--test-batch4` **4/4 PASS**。
 
-> ⚠️ 口径说明：上表对照基线为 v0.5.0（12-09 GA 栈）；若误用 v0.6.0 默认参数
-> （`PICO_HC4_L2_PIN=5`，18 MiB Persisting L2 Cache 与 620.52 compat 冲突），
-> 20K Prefill 会腰斩至 ~3,450–3,840 tok/s——生产必设 `PICO_HC4_L2_PIN=0`，
-> 根因与修复过程见 [`cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/README.md`](cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/README.md)。
-> 完整算子级 profile 分解（embed/PLE/HC4/GDN30/QSA10/MoE40 逐算子耗时）见
-> pico 部署档案仓 `DEPLOY-RECORD-PICO-V060-CU135U1-20261210.md` 第五节。
+> ⚠️ 口径说明：上表对照基线为 v0.5.0（12-09 GA 栈）；若误用 v0.6.0 默认参数> （`PICO_HC4_L2_PIN=5`，18 MiB Persisting L2 Cache 与 620.52 compat 冲突），> 20K Prefill 会腰斩至 ~3,450–3,840 tok/s——生产必设 `PICO_HC4_L2_PIN=0`，> 根因与修复过程见 [`cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/README.md`](cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/README.md)。
+> 完整算子级 profile 分解（embed/PLE/HC4/GDN30/QSA10/MoE40 逐算子耗时）见> pico 部署档案仓 `DEPLOY-RECORD-PICO-V060-CU135U1-20261210.md` 第五节。
 
-Qwen3.8 系列（APEX Qwen3.8-35B 文本、Qwen3.8-27B 多模态 DFlash2）作为**历史评测线
-保留**——其测速数据、cu13 兼容层阻塞证据链、TRT 版本对照仍有文档价值，但不再是
-本地现役部署模型。新增部署一律基于 Qwen4-35B-A3B + CU13.5U1 栈
-（`cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/`）。
+Qwen3.8 系列（APEX Qwen3.8-35B 文本、Qwen3.8-27B 多模态 DFlash2）作为**历史评测线保留**——其测速数据、cu13 兼容层阻塞证据链、TRT 版本对照仍有文档价值，但不再是本地现役部署模型。新增部署一律基于 Qwen4-35B-A3B + CU13.5U1 栈（`cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/`）。
 
-> 对外口径：本仓不带具体主机号，本地 Thor 主机统一称 **Thor 主机**。
-
-## 推荐 TRT 11.5（最低可行 TRT 11.4.1）
+## Edge-LLM推荐 TRT11.5（最低可行 TRT 11.4.1）
 
 - **TRT 10.16（Edge-LLM 0.11 默认）在 cu13 兼容层上 multi-stream 初始化 segfault**
   （rc=139），无 BuilderFlag 可关，属 TRT 10.16 × cu13 兼容层 bug。
