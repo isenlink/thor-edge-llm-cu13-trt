@@ -21,23 +21,24 @@ Edge-LLM v0.12.0 + TRT 11.5.0，含完整运维经验文档 `OPERATIONS-CHEATSHE
 | [`qwen38-27b-mm-dflash2/`](qwen38-27b-mm-dflash2/) | RadixArk Qwen3.8-27B NVFP4 + DFlash2 draft | 多模态（图文）DFlash2 投机解码 | Spec ON 25.75 / vanilla 13.95 t/s，配对加速 **1.846x** |
 | [`qwen4-35b-256k-mm-ifb/`](qwen4-35b-256k-mm-ifb/) | RadixArk Qwen4-35B-A3B-NVFP4（HF 开源）| 256K 长上下文 + 多模态 + In-Flight Batching（Edge-LLM v0.12.0，TRT 11.5.0）| 250K 捞针 PASS；128K 续聊缓存 **75.7x**；bs=2 并发聚合 **76.8 t/s**；运维经验见 [`docs/OPERATIONS-CHEATSHEET.md`](qwen4-35b-256k-mm-ifb/docs/OPERATIONS-CHEATSHEET.md) |
 
-底座（非评测变体，供上面三条线复用）：[`cuda13-stack/`](cuda13-stack/) —— CUDA 13.5 交叉编译/运行栈
-（cudart 13.5.37 + cuBLAS(Lt) 13.10.0.20 + 驱动垫片 620.52，aarch64/sm_110），含 STACK.json 官方包坐标、
-获取/校验脚本与六篇方法论文档；二进制不入 git，按 `STACK.json` sha256 从 NVIDIA 官方源自取。
+底座（非评测变体，供上面三条线复用）：[`cuda13-stack/`](cuda13-stack/) —— CUDA 13.5 交叉编译/运行栈，含 STACK.json 官方包坐标、获取/校验脚本与方法论文档；二进制不入 git，按 sha256 从官方源自取。**现役底座为 `versions/13.5.76-13.11.0.59-cu135u1/`（CUDA 13.5 Update 1，2026-12-10 上线验收）**；`versions/13.5.37-13.10.0.20/`（12-09 GA）与 `versions/13.2-runtime-legacy/` 为历史基线。
 
 三个变体共用同一套 cu13 栈（CUDA 13.2/13.5 兼容层 + TRT 11.4.1/11.5.0 + Edge-LLM
 0.11/0.12 重建插件），差异在模型、Edge-LLM 版本、TRT 版本与评测形态。
 
-## 本地部署现役状态（2026-12-09）
+## 本地部署现役状态（2026-12-10）
 
 本地 Thor 主机已**全面升级到 Qwen4-35B-A3B**：多台 Thor 主机（sm_110a）以
-`pico-qwen4 v0.5.0`（CUDA 13.5 栈 + DFlash2 投机，4×262K 上下文）在 8080 端口
-提供 `qwen4-35b` 服务，`/health` 验收 `{"status":"ok","model":"qwen4-35b"}`。
+`pico-qwen4 v0.6.0`（**CU13.5U1 全栈** + DFlash2 投机 + 引擎内置 27L BF16 ViT，
+4×262K 上下文）在 8080 端口提供 `qwen4-35b` 服务，`/health` 验收
+`{"status":"ok","model":"qwen4-35b"}`。**v0.6.0 起 pico 线不再依赖 TensorRT**
+（现役二进制 ldd 零 nvinfer；TRT 11.4.1/11.5.0 仅存于本仓 Edge-LLM 评测线）。
 Qwen4-35B-A3B 256K 多模态线（`qwen4-35b-256k-mm-ifb/`）为当前主力部署形态。
 
 Qwen3.8 系列（APEX Qwen3.8-35B 文本、Qwen3.8-27B 多模态 DFlash2）作为**历史评测线
 保留**——其测速数据、cu13 兼容层阻塞证据链、TRT 版本对照仍有文档价值，但不再是
-本地现役部署模型。新增部署一律基于 Qwen4-35B-A3B + cu13.5 栈。
+本地现役部署模型。新增部署一律基于 Qwen4-35B-A3B + CU13.5U1 栈
+（`cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/`）。
 
 > 对外口径：本仓不带具体主机号，本地 Thor 主机统一称 **Thor 主机**。
 
