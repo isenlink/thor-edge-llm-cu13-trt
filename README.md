@@ -35,6 +35,33 @@ Edge-LLM v0.12.0 + TRT 11.5.0，含完整运维经验文档 `OPERATIONS-CHEATSHE
 （现役二进制 ldd 零 nvinfer；TRT 11.4.1/11.5.0 仅存于本仓 Edge-LLM 评测线）。
 Qwen4-35B-A3B 256K 多模态线（`qwen4-35b-256k-mm-ifb/`）为当前主力部署形态。
 
+### 现役部署实测数据（2026-12-10 上线验收，Thor · sm_110a · 50 GiB 大页 · GPU 锁频 1.53 GHz）
+
+**升级对照（v0.5.0 基线 → v0.6.0 + CU13.5U1 + `PICO_HC4_L2_PIN=0`）**：
+
+| 档位 | v0.5.0 基线 | **v0.6.0 + CU13.5U1（现役）** | 变化 |
+|---|---|---|---|
+| 纯引擎 Decode 单路 | 87.1 tok/s | **87.2 tok/s** | 持平 |
+| 4 并发聚合 Decode | 230.9 agg tok/s | **230.9 agg tok/s** | 持平 |
+| 20K Prefill（T=20480） | — | **9,307 tok/s** | — |
+| HTTP `code_1x`（no-thinking） | 158.2 tok/s | **161.9 tok/s** | +2.3% |
+| HTTP `struct_1x` | 208.8 tok/s | **215.9 tok/s** | +3.4% |
+| HTTP `code_4x` 4 并发聚合 | 217.4 tok/s | **245.2 tok/s** | +12.8% |
+| HTTP `prefill_24k`（23,584 tok） | 7,563 tok/s | **8,693.9 tok/s**（捞针中） | **+15.0%** |
+| HTTP `prefill_96k`（94,148 tok） | 7,193 tok/s | **8,664.3 tok/s**（捞针中） | **+20.5%** |
+| 145K 全冷启动（`/flush_cache` 强制 cached=0） | — | **8,187.6 tok/s**（捞针命中） | — |
+
+**离线正确性自检**（`env -i` 零环境变量）：`--test-kernels` **63/63 PASS**、
+`--test-prefix-cache` **7/7 PASS**（bit-exact）、`--test-parity` **11/11 PASS**
+（100% bit-exact，DFlash2 ON 122.3 vs OFF 71.6 tok/s）、`--test-batch4` **4/4 PASS**。
+
+> ⚠️ 口径说明：上表对照基线为 v0.5.0（12-09 GA 栈）；若误用 v0.6.0 默认参数
+> （`PICO_HC4_L2_PIN=5`，18 MiB Persisting L2 Cache 与 620.52 compat 冲突），
+> 20K Prefill 会腰斩至 ~3,450–3,840 tok/s——生产必设 `PICO_HC4_L2_PIN=0`，
+> 根因与修复过程见 [`cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/README.md`](cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/README.md)。
+> 完整算子级 profile 分解（embed/PLE/HC4/GDN30/QSA10/MoE40 逐算子耗时）见
+> pico 部署档案仓 `DEPLOY-RECORD-PICO-V060-CU135U1-20261210.md` 第五节。
+
 Qwen3.8 系列（APEX Qwen3.8-35B 文本、Qwen3.8-27B 多模态 DFlash2）作为**历史评测线
 保留**——其测速数据、cu13 兼容层阻塞证据链、TRT 版本对照仍有文档价值，但不再是
 本地现役部署模型。新增部署一律基于 Qwen4-35B-A3B + CU13.5U1 栈
