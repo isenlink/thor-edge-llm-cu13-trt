@@ -7,6 +7,24 @@
 导致用到新版 cuBLAS(Lt) API（例如 grouped GEMM）的代码编不过；
 以及**板端驱动低于运行库要求**时如何用官方 compat 垫片跨过。
 
+## Changelog：2026-12-09 升级到 13.5.37-13.10.0.20（vs 13.2 基线改了哪些地方）
+
+| # | 改动 | 说明 | 落点 |
+|---|---|---|---|
+| 1 | **新增同版 cuBLAS 头文件**（仓库唯一入库的"库侧"产物） | `nvcc 13.5.37` 自带的 `cublas_api.h` 版本宏是 13.1.1.3，缺 grouped GEMM API 声明 → 编译报"未声明"；改用与运行库同版（13.10.0.20）的 3 个头覆盖 `-I` | `versions/13.5.37-13.10.0.20/include/`（`cublas_api.h` / `cublasLt.h` / `cublas_v2.h`）；坑位详见该目录 `NOTES.md` 坑 1 |
+| 2 | **钉版组合升级**：cudart 13.2.x → 13.5.37，cuBLAS(Lt) 混装（13.11.0.7/13.4.48）→ 同版 13.10.0.20 | 13.2 基线内部版本不齐（cublas 与 cublasLt 不同代），仅作 A/B 历史对照；新组合经四板实测验收（63/63 kernel + 11/11 逐 token bit-exact） | `versions/13.5.37-13.10.0.20/`（`STACK.json` + `NOTES.md`）；旧基线封存进 `versions/13.2-runtime-legacy/` |
+| 3 | **新增官方驱动垫片 cuda-compat-orin 620.52** | 板端驱动低于运行库要求时的官方跨级方案，不刷板端驱动；垫片不入库，按 `STACK.json` sha256 自取 | `versions/13.5.37-13.10.0.20/compat/aarch64/`（脚本获取）；用法见 `docs/04-driver-shim.md` |
+| 4 | **新增可复现获取/校验链** | 三个官方 .deb 坐标 + sha256 + 大小全部机器可读化；二进制不入 git（体积 + NVIDIA 再分发许可），一键自取 | `STACK.json` + `scripts/fetch_stack.py` / `verify_stack.sh` / `gen_manifest.sh`；口径见 `docs/02` / `docs/06` |
+
+配套编译硬规则（本次实踩固化，见 `versions/13.5.37-13.10.0.20/NOTES.md` 坑 2/3）：
+宿主机交叉编译必带 `-ccbin aarch64-linux-gnu-g++`（不带会编出 x86-64 假成功）、
+`--cudart=shared`（静态 cudart 与共享 cuBLAS 链接期冲突）、
+链接垫片必须 `-Xlinker --allow-shlib-undefined`（写成 `-Wl,...` 形式会失效）。
+
+**没有改的**：CUDA 本体（全部来自 NVIDIA 官方 apt 源，未打任何补丁）；
+sm 口径（CUDA 13 栈报 sm_110，12.8 栈才是 sm_101）；
+性能上 13.5 栈 vs 13.2 栈 decode/prefill/并发差 1–4%（升级目的是 API 可用性 + 可复现，不是提速）。
+
 ```
 cuda13-stack/
 ├── versions/                         # 每个版本一个目录，互不影响
