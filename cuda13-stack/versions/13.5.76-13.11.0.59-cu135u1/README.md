@@ -30,6 +30,20 @@
 | `runtime/aarch64/libcublas.so.13.11.0.59` | `0f9461e76b5c531612c59ce814cb3e1a5693dc5497d64b2e7910c530ab5b2b1e` |
 | `runtime/aarch64/libcublasLt.so.13.11.0.59` | `9ccff93b79556ef6a6f54dd4a29119baa14a8c20c7b88d607d1375e0f6a64e60` |
 
+组件获取坐标（与交付包内 `STACK.json` 一致，二进制不入 git 时的自取校验依据）：
+
+| 组件 | 来源 | SHA256 |
+|---|---|---|
+| nvcc / crt / nvvm 13.5.79 | PyPI `nvidia_cuda_nvcc / crt / nvvm`（x86_64 wheel） | `076e24ca…` / `3f0bb340…` / `6344a46b…` |
+| CCCL 13.3.5.0.6 | PyPI `nvidia_cuda_cccl`（x86_64 wheel） | `d5230098…` |
+| cuobjdump 13.5.76 | PyPI `nvidia_cuda_cuobjdump`（x86_64 wheel） | `192bc5e0…` |
+| cudart 13.5.76（aarch64） | PyPI `nvidia_cuda_runtime`（aarch64 wheel） | `d991289d…` |
+| cuBLAS(Lt) 13.11.0.59（aarch64） | PyPI `nvidia_cublas`（aarch64 wheel） | `76ab1983…` |
+| 驱动垫片 620.52 | `cuda-compat-orin-13-5_13.5.47659993-1_arm64.deb` | deb 整体 `0f2bdb91…` |
+
+（完整 64 位哈希见交付包 `STACK.json` 与 `SHA256SUMS.txt`；上表为前 8 位缩写，
+自取校验请用全量值。）
+
 ## 2. 两条关键修正（推翻 12-09 基线的两个先验假设）
 
 1. **板端原生驱动不满足 13.5，运行期必须带 compat 620.52**。
