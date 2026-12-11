@@ -3,10 +3,9 @@
 > **一句话**：NVIDIA DRIVE Thor（sm_110 / sm_110a）上 **TensorRT Edge-LLM 推理评测**与 **CUDA 13 兼容层底座**的部署与实测记录仓。
 > 按**模型/评测变体**分目录、按 **TRT 版本**分子目录；同路线工作一律归入本仓，不另开仓。
 >
-> **本仓不是什么**：当前生产部署线（pico-qwen4 v0.6.0，纯 C++ 引擎，**不依赖 TensorRT**）在
-> **[isenlink/thor-pico-qwen4-mm](https://github.com/isenlink/thor-pico-qwen4-mm)** ——
-> 那边有预构建二进制 [Release `v0.6.0-cu135u1-thor`](https://github.com/isenlink/thor-pico-qwen4-mm/releases/tag/v0.6.0-cu135u1-thor)。
-> 本仓的 TRT 11.4.1 / 11.5.0 只服务于 Edge-LLM 评测线。
+> **本仓不是什么**：当前生产部署线（pico-qwen4 v0.6.0，纯 C++ 引擎，**不依赖 TensorRT**）的
+> 部署档案与历史 Release 在 **[isenlink/thor-pico-qwen4-mm](https://github.com/isenlink/thor-pico-qwen4-mm)**（已归档，只读）。
+> 本仓的 TRT 11.4.1 / 11.5.0 只服务于 Edge-LLM 评测线；**CUDA 13 底座按 `cuda13-stack/` 的坐标自取**。
 
 ---
 
@@ -53,7 +52,7 @@
 ## 现役部署状态（2026-12-10）
 
 Thor 主机（sm_110a）现役部署 = **pico-qwen4 v0.6.0**（CU13.5U1 全栈 + DFlash2 投机 + 引擎内置 27L BF16 ViT，4×262K 上下文，`:8080` 提供 `qwen4-35b` 服务，`/health` 验收 `{"status":"ok","model":"qwen4-35b"}`）。
-**v0.6.0 起 pico 线不再依赖 TensorRT**（现役二进制 `ldd` 零 nvinfer）。生产引擎与 Web UI 的预构建件在 [thor-pico-qwen4-mm Release](https://github.com/isenlink/thor-pico-qwen4-mm/releases/tag/v0.6.0-cu135u1-thor)；部署档案见该仓 `DEPLOY-RECORD-PICO-V060-CU135U1-20261210.md`。
+**v0.6.0 起 pico 线不再依赖 TensorRT**（现役二进制 `ldd` 零 nvinfer）。部署档案见归档仓 [thor-pico-qwen4-mm](https://github.com/isenlink/thor-pico-qwen4-mm) 的 `DEPLOY-RECORD-PICO-V060-CU135U1-20261210.md`；CUDA 13.5U1 底座按 [`cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/`](cuda13-stack/versions/13.5.76-13.11.0.59-cu135u1/) 的 `STACK.json` 坐标自取。
 
 ### 现役部署实测数据（2026-12-10 上线验收，Thor · sm_110a · 50 GiB 大页 · GPU 锁频 1.53 GHz）
 

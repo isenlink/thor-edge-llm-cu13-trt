@@ -1,0 +1,166 @@
+{
+  "stack_id": "13.5.76-13.11.0.59-cu135u1",
+  "status": "validated_in_production",
+  "validated_on": "2026-12-10",
+  "validated_note": "Thor 主机（sm_110a）交叉编译全套校验 + pico-qwen4 v0.6.0 生产上线端到端验收（PICO_HC4_L2_PIN=0）",
+  "target": {
+    "os": "linux",
+    "arch": "aarch64",
+    "triple": "aarch64-linux-gnu",
+    "sm": "110 / 110a",
+    "platform": "NVIDIA DRIVE Thor / Blackwell SoC"
+  },
+  "host": {
+    "os": "linux",
+    "arch": "x86_64",
+    "compiler": "nvcc 13.5.79 (PyPI nvidia-cuda-nvcc 13.5.79) + aarch64-linux-gnu-g++ (13.3.0)"
+  },
+  "components": {
+    "nvcc": "13.5.79",
+    "cuda_crt": "13.5.79",
+    "nvvm": "13.5.79",
+    "cuda_cccl": "13.3.5.0.6",
+    "cuda_cuobjdump": "13.5.76",
+    "cuda_cudart": "13.5.76",
+    "libcublas": "13.11.0.59",
+    "libcublasLt": "13.11.0.59",
+    "cublas_headers": "13.11.0.59",
+    "driver_shim_compat": "620.52 (required on Thor runtime)"
+  },
+  "source": {
+    "pypi_index": "https://pypi.org/pypi",
+    "compat_deb": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/sbsa/cuda-compat-orin-13-5_13.5.47659993-1_arm64.deb"
+  },
+  "wheels": [
+    {
+      "name": "nvidia-cuda-nvcc",
+      "version": "13.5.79",
+      "arch": "x86_64",
+      "filename": "nvidia_cuda_nvcc-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+      "sha256": "076e24caf034a5d4ccb55246047f60aa2ed66cd3af374b82b3fc5a6247ddf3ad",
+      "purpose": "宿主机 nvcc（交叉编译用），提供 bin/nvcc 与 include/"
+    },
+    {
+      "name": "nvidia-cuda-crt",
+      "version": "13.5.79",
+      "arch": "x86_64",
+      "filename": "nvidia_cuda_crt-13.5.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "3f0bb34086652b99925eba59087b095fd10d5f9569c25bcb73e666ba4ebebb94",
+      "purpose": "宿主机 device 头与 crt/host_config.h"
+    },
+    {
+      "name": "nvidia-nvvm",
+      "version": "13.5.79",
+      "arch": "x86_64",
+      "filename": "nvidia_nvvm-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+      "sha256": "6344a46b0d656b8a895ccce0e6e8d0d367b323dccaa6d8c3b0018d6d06c7caa9",
+      "purpose": "宿主机 cicc 与 libdevice"
+    },
+    {
+      "name": "nvidia-cuda-cccl",
+      "version": "13.3.5.0.6",
+      "arch": "x86_64",
+      "filename": "nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "d5230098fa2df5021e1a00c0c4eee41797671a91119d31e892463e5ccf3ee326",
+      "purpose": "宿主机/设备公共 CCCL 头"
+    },
+    {
+      "name": "nvidia-cuda-cuobjdump",
+      "version": "13.5.76",
+      "arch": "x86_64",
+      "filename": "nvidia_cuda_cuobjdump-13.5.76-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+      "sha256": "192bc5e073d6cf5cb9d56a93802b00824bae5900cebcc43060a1416c3da7647a",
+      "purpose": "宿主机 cuobjdump 调试工具"
+    },
+    {
+      "name": "nvidia-cuda-runtime",
+      "version": "13.5.76",
+      "arch": "aarch64",
+      "filename": "nvidia_cuda_runtime-13.5.76-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "sha256": "d991289d836cc657fa16b7362da7a494a1b56d354f50d422ed42a4d29940ad19",
+      "purpose": "aarch64 cudart 13.5.76 + 头 + libcudadevrt.a",
+      "wheel_rename": {"libcudart.so.13": "libcudart.so.13.5.76"}
+    },
+    {
+      "name": "nvidia-cublas",
+      "version": "13.11.0.59",
+      "arch": "aarch64",
+      "filename": "nvidia_cublas-13.11.0.59-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "sha256": "76ab19833fe8b305ca9ff74a83a695c893e1e8bdafa1c23c0520c12d16ba7ef8",
+      "purpose": "aarch64 libcublas/Lt 13.11.0.59 + 头文件（含 grouped GEMM API）",
+      "wheel_rename": {"libcublas.so.13": "libcublas.so.13.11.0.59", "libcublasLt.so.13": "libcublasLt.so.13.11.0.59"}
+    }
+  ],
+  "debs": [
+    {
+      "package": "cuda-compat-orin-13-5",
+      "version": "13.5.47659993-1",
+      "arch": "arm64",
+      "filename": "cuda-compat-orin-13-5_13.5.47659993-1_arm64.deb",
+      "sha256": "0f2bdb9116700b155b6eb632afac7ee54c373326735713d06cfee39a0210ee95",
+      "extract_dir": "./usr/local/cuda-13.5/compat_orin/",
+      "target_dir": "compat/aarch64",
+      "note": "宿主机链接桩及板端运行期均需配置；Thor 原生 libcuda.so.1 不满足 CUDA 13.5，必须在 cuda13/compat/ 放入 620.52"
+    }
+  ],
+  "runtime_sha256": {
+    "runtime/aarch64/libcudart.so.13.5.76": "72b600e5037827ef770b120198a8902dc69d8ca9d9d5207c888b616fb5bf5aa7",
+    "runtime/aarch64/libcublas.so.13.11.0.59": "0f9461e76b5c531612c59ce814cb3e1a5693dc5497d64b2e7910c530ab5b2b1e",
+    "runtime/aarch64/libcublasLt.so.13.11.0.59": "9ccff93b79556ef6a6f54dd4a29119baa14a8c20c7b88d607d1375e0f6a64e60"
+  },
+  "install": {
+    "runtime_dir": "runtime/aarch64",
+    "include_dir": "include",
+    "compat_dir": "compat/aarch64"
+  },
+  "symlinks": {
+    "runtime/aarch64": [
+      [
+        "libcudart.so",
+        "libcudart.so.13"
+      ],
+      [
+        "libcudart.so.13",
+        "libcudart.so.13.5.76"
+      ],
+      [
+        "libcublas.so",
+        "libcublas.so.13"
+      ],
+      [
+        "libcublas.so.13",
+        "libcublas.so.13.11.0.59"
+      ],
+      [
+        "libcublasLt.so",
+        "libcublasLt.so.13"
+      ],
+      [
+        "libcublasLt.so.13",
+        "libcublasLt.so.13.11.0.59"
+      ]
+    ]
+  },
+  "known_issues": [
+    "nvcc 13.5.79 自带 include/ 的 cuBLAS 头实际为 13.1.x，缺 grouped GEMM API（cublasLtGroupedMatrixLayoutCreate 等），编译必须显式 -I <base>/include 覆盖到 13.11.0.59",
+    "链接 compat 垫片时 libcuda.so.1 对 NvRmGpu*/NvRmSync* 有强外部依赖，需 -Xlinker --allow-shlib-undefined",
+    "静态 cudart 与共享 cuBLAS 混用会失败，必须 --cudart=shared",
+    "板端运行期 compat/ 必配 620.52（Thor 原生驱动不满足 13.5，否则 CUDA driver version is insufficient）",
+    "pico-qwen4 v0.6.0 默认 PICO_HC4_L2_PIN=5（18 MiB Persisting L2 Cache）与 620.52 compat 冲突，Prefill 腰斩至 ~3,450–3,840 tok/s，生产必设 PICO_HC4_L2_PIN=0"
+  ],
+  "production_benchmarks_with_fix": {
+    "note": "Thor sm_110a · 50 GiB 大页 · GPU 锁频 1.53 GHz · PICO_HC4_L2_PIN=0 · pico-qwen4 v0.6.0",
+    "profile_prefill_20k_24k_tps": 9307,
+    "profile_prefill_20k_128k_tps": 8935,
+    "profile_prefill_20k_256k_tps": 8521,
+    "profile_decode_t1_tps": 87.2,
+    "profile_decode_b4_agg_tps": 230.9,
+    "http_nothink_code_1x_tps": 161.9,
+    "http_nothink_struct_1x_tps": 215.9,
+    "http_nothink_code_4x_agg_tps": 245.2,
+    "http_nothink_prefill_24k_tps": 8693.9,
+    "http_nothink_prefill_96k_tps": 8664.3,
+    "http_cold_145k_tps": 8187.6
+  },
+  "wheel_note": "PyPI wheel 内 so 真身名为 <lib>.so.<major>（如 libcudart.so.13），字节内容与交付包版本化名（libcudart.so.13.5.76）逐字节一致；fetch_stack.py 落位时重命名为版本化全名并建软链，runtime_sha256 校验的是重命名后的最终形态"
+}

@@ -128,6 +128,38 @@ def deb_extract(deb: Path, member_glob_prefix: str | None, dest_dir: Path,
     print(f"  + {dest_dir}  ({sum(1 for _ in dest_dir.iterdir())} 项)")
 
 
+def wheel_extract(whl: Path, dest_dir: Path, kind: str, rename_map: dict | None = None) -> None:
+    """从 .whl（zip）解包库或头文件到 dest_dir。
+    kind='lib'：取 *.so*（保留符号链接）；kind='include'：取 *.h。
+    rename_map：可选 {wheel内基名 → 落位名}（如 libcudart.so.13 → libcudart.so.13.5.76，
+    与内部交付包布局对齐；真身字节不变，软链按 STACK.json symlinks 重建）。"""
+    import zipfile
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(whl) as zf:
+        for info in zf.infolist():
+            name = info.filename
+            base = name.split("/")[-1]
+            if kind == "lib" and "/lib/" not in name:
+                continue
+            if kind == "lib" and ".so" not in base:
+                continue
+            if kind == "include" and not base.endswith(".h"):
+                continue
+            target_name = (rename_map or {}).get(base, base)
+            target = dest_dir / target_name
+            if target.exists() or target.is_symlink():
+                target.unlink()
+            data = zf.read(info)
+            # 恢复符号链接（zipfile 把 symlink 存为目标路径文本）
+            mode = (info.external_attr >> 16) & 0xFFFF
+            if (mode & 0o170000) == 0o120000:  # symlink
+                target.symlink_to(data.decode())
+                print(f"  link {target.name} -> {data.decode()}")
+            else:
+                target.write_bytes(data)
+                print(f"  + {target.relative_to(dest_dir.parent.parent)}  ({len(data)/1e6:.1f} MB)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stack", required=True, help="版本目录，例如 versions/13.5.37-13.10.0.20")
@@ -140,13 +172,60 @@ def main():
 
     stack_dir = Path(a.stack).resolve()
     spec = json.loads((stack_dir / "STACK.json").read_text(encoding="utf-8"))
-    repo = spec["source"]["apt_repo"].rstrip("/")
+    repo = spec["source"].get("apt_repo", "").rstrip("/")
     cache = Path(a.cache_dir).resolve()
     cache.mkdir(parents=True, exist_ok=True)
 
     ok = True
-    for d in spec["debs"]:
-        url = f"{repo}/{d['filename']}"
+    # ---- wheels（PyPI 源，cu135u1 线）----
+    for w in spec.get("wheels", []):
+        # 真实下载 URL 从 PyPI JSON API 取
+        import urllib.request as _ur
+        with _ur.urlopen(f"https://pypi.org/pypi/{w['name']}/{w['version']}/json", timeout=30) as r:
+            pypi = json.loads(r.read())
+        url = next((u["url"] for u in pypi["urls"] if u["filename"] == w["filename"]), None)
+        if not url:
+            raise SystemExit(f"[x] PyPI 上找不到 {w['filename']}")
+        dest = cache / w["filename"]
+        print(f"\n[{w['name']} {w['version']} ({w['arch']})]")
+        if a.check:
+            reachable, info = head_ok(url)
+            print(f"  URL: {url}\n  HEAD: {info}  {'OK' if reachable else 'FAIL'}")
+            ok &= reachable
+            if dest.exists():
+                h = sha256_file(dest)
+                match = h == w["sha256"]
+                print(f"  cache: {h[:16]}… {'OK' if match else 'MISMATCH'}")
+                ok &= match
+            continue
+        if dest.exists() and not a.force:
+            if sha256_file(dest) == w["sha256"]:
+                print(f"  cache 已存在且 sha256 匹配，跳过下载: {dest.name}")
+            else:
+                print("  cache 校验不符，重新下载")
+                dest.unlink()
+        if not dest.exists():
+            download(url, dest)
+        h = sha256_file(dest)
+        if h != w["sha256"]:
+            raise SystemExit(f"[x] sha256 不匹配: {dest}\n  期望 {w['sha256']}\n  实际 {h}")
+        print(f"  sha256 OK  {h[:16]}…")
+        # 解包：aarch64 库 → runtime/aarch64（真身 .so.<major> 重命名为版本化全名）；头 → include
+        if w["arch"] == "aarch64":
+            wheel_extract(dest, stack_dir / "runtime/aarch64", "lib",
+                          rename_map=w.get("wheel_rename"))
+        elif w["name"] == "nvidia-cuda-cccl":
+            wheel_extract(dest, stack_dir / "include", "include")
+
+    # ---- debs（apt 源，13.5.37 基线；cu135u1 线为 compat 垫片单件直链）----
+    for d in spec.get("debs", []):
+        if repo:
+            url = f"{repo}/{d['filename']}"
+        else:
+            url = spec["source"].get("compat_deb", "")
+            if not url:
+                print(f"\n[{d['package']} {d['version']}] 跳过：无 apt_repo 且无 compat_deb 直链")
+                continue
         dest = cache / d["filename"]
         print(f"\n[{d['package']} {d['version']}]")
         if d.get("headers_only") and not a.with_headers:
@@ -189,14 +268,15 @@ def main():
         if "extract_dir" in d:
             deb_extract(dest, d["extract_dir"], stack_dir / d["target_dir"], None)
 
-    # 建符号链接
-    for d in spec.get("symlinks", {}).get("runtime/aarch64", []):
-        link = stack_dir / "runtime/aarch64" / d[0]
-        tgt = stack_dir / "runtime/aarch64" / d[1]
-        if link.is_symlink() or link.exists():
-            link.unlink()
-        link.symlink_to(d[1])
-        print(f"  link {link.name} -> {d[1]}")
+    # 建符号链接（check 模式不落盘）
+    if not a.check:
+        (stack_dir / "runtime/aarch64").mkdir(parents=True, exist_ok=True)
+        for d in spec.get("symlinks", {}).get("runtime/aarch64", []):
+            link = stack_dir / "runtime/aarch64" / d[0]
+            if link.is_symlink() or link.exists():
+                link.unlink()
+            link.symlink_to(d[1])
+            print(f"  link {link.name} -> {d[1]}")
 
     print("\n完成。" if not a.check else f"\n核对{'通过' if ok else '失败'}。")
     return 0 if ok else 1

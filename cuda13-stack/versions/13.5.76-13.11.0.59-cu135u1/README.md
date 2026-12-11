@@ -18,9 +18,11 @@
 | 驱动垫片 compat_orin | 620.52 | **620.52**（不变） | `cuda-compat-orin-13-5_13.5.47659993-1_arm64.deb`（21 项） |
 
 来源：PyPI（`nvidia-cuda-nvcc / crt / nvvm / cccl / cuobjdump / runtime / cublas`）
-+ NVIDIA 官方 `cuda-compat-orin-13-5` deb。二进制不入 git（体积 + NVIDIA 再分发许可），
-按下方 SHA256 自取校验；完整底座归档包为内部交付物
-`cu135u1-base-latest-20261210.tar.gz`（含 MANIFEST.sha256 与解包脚本）。
++ NVIDIA 官方 `cuda-compat-orin-13-5` deb。**NVIDIA 二进制不入 git**（体积 + NVIDIA 再分发许可，
+全部组件 wheel 元数据实测为 `LicenseRef-NVIDIA-Proprietary`），按本目录 `STACK.json` 的
+官方源坐标 + 全量 sha256 自取校验（`scripts/fetch_stack.py --stack versions/13.5.76-13.11.0.59-cu135u1`）。
+仓内只入库**我们自己的产物**：`STACK.json`（机器可读坐标）、`include/` 三个 13.11.0.59 cuBLAS 头、
+本文档与校验清单 `MANIFEST.sha256`。
 
 关键运行库 SHA256（解包后自动校验）：
 
@@ -41,8 +43,7 @@
 | cuBLAS(Lt) 13.11.0.59（aarch64） | PyPI `nvidia_cublas`（aarch64 wheel） | `76ab1983…` |
 | 驱动垫片 620.52 | `cuda-compat-orin-13-5_13.5.47659993-1_arm64.deb` | deb 整体 `0f2bdb91…` |
 
-（完整 64 位哈希见交付包 `STACK.json` 与 `SHA256SUMS.txt`；上表为前 8 位缩写，
-自取校验请用全量值。）
+（完整 64 位哈希见本目录 `STACK.json`；上表为前 8 位缩写，自取校验请用全量值。）
 
 ## 2. 两条关键修正（推翻 12-09 基线的两个先验假设）
 
@@ -86,9 +87,13 @@
 ## 5. 交叉编译快速上手
 
 ```bash
-tar xzf cu135u1-base-latest-20261210.tar.gz && cd cu135u1-base
-bash scripts/verify_base.sh                 # SHA256/软链/ELF 架构/nvcc V13.5.79/sm_110a 冒烟
+# 1) 按 STACK.json 坐标自取底座（NVIDIA 官方源，sha256 校验）
+./scripts/fetch_stack.py --stack versions/13.5.76-13.11.0.59-cu135u1
+
+# 2) 导入交叉编译环境变量（fetch 后生成，或参考 docs/03-crossbuild-aarch64.md）
 source scripts/env-cu135u1-cross.sh
+
+# 3) 交叉编译（自动嵌入生产 $ORIGIN RPATH）
 "$NVCC" -O3 -arch=sm_110a -ccbin "$CCBIN" --cudart=shared \
   -I"$CU13_INC" -L"$CU13_LIB" -L"$CU13_COMPAT" \
   -lcublas -lcublasLt -Xlinker --allow-shlib-undefined \
