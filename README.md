@@ -99,6 +99,7 @@ Qwen3.8 系列（APEX 35B 文本、27B 多模态 DFlash2）作为**历史评测�
 
 ## 许可
 
-- 本仓文档/脚本：见各变体 `LICENSE-NOTICE.md` / `NOT-REDISTRIBUTED.md`。
+- **本仓文档与脚本：MIT**（见根目录 [LICENSE](LICENSE)）。
+- **NVIDIA 专有件不在本许可覆盖范围内**：TensorRT 运行时、CUDA userland/compat、cuBLAS 等受 NVIDIA 软件许可协议约束，不随本仓发布（见各变体 `LICENSE-NOTICE.md` / `NOT-REDISTRIBUTED.md` 与发布边界一节）。
 - 上游 TensorRT-Edge-LLM：Apache-2.0（<https://github.com/NVIDIA/TensorRT-Edge-LLM>）。
 - 模型权重许可见各自模型卡（RadixArk / APEX）。
